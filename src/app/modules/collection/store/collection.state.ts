@@ -20,6 +20,9 @@ interface State {
   tops: Tops | null;
   users: User[];
 
+  showInSections: boolean;
+  sectionsSortMode: 'position' | 'alphabetical';
+
   isLoaded: boolean;
   isItemsLoaded: boolean;
   isMediaLoaded: boolean;
@@ -38,6 +41,9 @@ const initialState: State = {
   media: [],
   tops: null,
   users: [],
+
+  showInSections: false,
+  sectionsSortMode: 'position',
 
   isLoaded: false,
   isItemsLoaded: false,
@@ -524,9 +530,20 @@ export const collectionFeature = createFeature({
       ...state,
       isProcessing: false,
       error,
+    })),
+
+    // set sections sort mode
+    on(collectionActions.setSectionsSortMode, (state, { mode }) => ({
+      ...state,
+      sectionsSortMode: mode,
+    })),
+    // set show in sections
+    on(collectionActions.setShowInSections, (state, { show }) => ({
+      ...state,
+      showInSections: show,
     }))
   ),
-  extraSelectors: ({ selectItems, selectMedia }) => ({
+  extraSelectors: ({ selectItems, selectMedia, selectSectionsSortMode }) => ({
     selectImages: createSelector(selectMedia, (media) =>
       media.filter((e) => e.mediaTypeId == 1 && e.mediaStatusId == 2)
     ),
@@ -550,5 +567,60 @@ export const collectionFeature = createFeature({
     selectItemsSorted: createSelector(selectItems, (items) => {
       return [...items].sort((a, b) => (a.position || 0) - (b.position || 0));
     }),
+
+    /**
+     * Detecta si colección tiene AL MENOS 1 item con sección definida
+     */
+    selectHasSections: createSelector(selectItems, (items) => {
+      const result = items.some(i => !!i.section?.trim());
+      return result;
+    }),
+
+    /**
+     * Agrupa items por sección.
+     * Items siempre se ordenan por position.
+     * Secciones se ordenan según sectionsSortMode.
+     */
+    selectGroupedItems: createSelector(
+      selectItems,
+      selectSectionsSortMode,
+      (items, sectionsSortMode) => {
+        if (!items.length) return [];
+
+        // Agrupar items por sección
+        const grouped = items.reduce((acc, item) => {
+          const section = item.section || '(Sin Sección)';
+          if (!acc[section]) {
+            acc[section] = [];
+          }
+          acc[section].push(item);
+          return acc;
+        }, {} as Record<string, Item[]>);
+
+        // Items SIEMPRE se ordenan por position dentro de cada sección
+        Object.keys(grouped).forEach(section => {
+          grouped[section].sort((a, b) => {
+            const posA = a.position ?? Infinity;
+            const posB = b.position ?? Infinity;
+            if (posA !== posB) return posA - posB;
+            return a.name.localeCompare(b.name);
+          });
+        });
+
+        // Convertir a array
+        let result = Object.entries(grouped).map(([section, items]) => ({
+          section,
+          items,
+        }));
+
+        // Secciones se ordenan alfabéticamente solo si sectionsSortMode === 'alphabetical'
+        if (sectionsSortMode === 'alphabetical') {
+          result.sort((a, b) => a.section.localeCompare(b.section));
+        }
+        // Si es 'position', mantienen el orden en que aparecen los items
+
+        return result;
+      }
+    ),
   }),
 });

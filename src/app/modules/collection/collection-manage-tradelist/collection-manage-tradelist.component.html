@@ -6,9 +6,18 @@
   </app-collection-manage-list-text>
   }
 
-  @if (typeSelected == 'botones') {
-  <app-collection-manage-list-buttons [listType]="'tradelist'" [isSaving]="(isProcessing$ | async)!"
-    [items]="(items$ | async)!" (onSave)="onSave($event)" (onChangeMode)="onChangeMode($event)">
+  @if (typeSelected == 'botones' || typeSelected == 'secciones') {
+  <app-collection-manage-list-buttons
+    [listType]="'tradelist'"
+    [isSaving]="(isProcessing$ | async)!"
+    [items]="(items$ | async)!"
+    [hasSections]="(hasSections$ | async)!"
+    [showGrouped]="((showInSections$ | async) && (hasSections$ | async))!"
+    [sectionsSortMode]="(sectionsSortMode$ | async)!"
+    (onSave)="onSave($event)"
+    (onChangeMode)="onChangeMode($event)"
+    (onChangeShowInSections)="onChangeShowInSections($event)"
+    (onChangeSectionsSortMode)="onChangeSectionsSortMode($event)">
   </app-collection-manage-list-buttons>
   }
 </section>

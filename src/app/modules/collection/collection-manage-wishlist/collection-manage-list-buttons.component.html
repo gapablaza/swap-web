@@ -1,7 +1,10 @@
 <div class="manage-list">
-    <app-collection-manage-list-controls [typeSelected]="'botones'" [isSaving]="isSaving()"
-        (onSave)="onSave.emit(itemsToText(managedItems))"
-        (onChangeMode)="onChangeMode.emit($event)"></app-collection-manage-list-controls>
+    <app-collection-manage-list-controls
+        [typeSelected]="'botones'"
+        [isSaving]="isSaving()"
+        (onSave)="onSave.emit(itemsToText(managedItems()))"
+        (onChangeMode)="onChangeMode.emit($event)">
+    </app-collection-manage-list-controls>
 
     <div class="manage-list-controls">
         <div class="manage-list-info">
@@ -9,31 +12,40 @@
             <p>(-1): Click derecho / Tap largo</p>
         </div>
         <div class="manage-list-options">
-            <button mat-button (click)="onCheckList()">
-                Marcar todos
-            </button>
-            <button mat-button (click)="onUncheckList()">
-                Desmarcar todos
-            </button>
+          <div class="manage-list-options-checks">
+              <button mat-button (click)="onCheckList()" [disabled]="isSaving()">
+                  Marcar todos
+              </button>
+              <button mat-button (click)="onUncheckList()" [disabled]="isSaving()">
+                  Desmarcar todos
+              </button>
+          </div>
+          @if (hasSections()) {
+            <div class="manage-list-options-groups">
+              <button mat-icon-button [color]="showGrouped() ? 'accent' : 'primary'"
+                  aria-label="Button for show grouped items"
+                  (click)="onToggleGroups()">
+                  <mat-icon>layers</mat-icon>
+              </button>
+              <button mat-icon-button
+                  [color]="sectionsSortMode() === 'alphabetical' ? 'accent' : 'primary'"
+                  [disabled]="!showGrouped()"
+                  aria-label="Button for change sorting groups"
+                  (click)="onToggleSortMode()">
+                  <mat-icon>sort_by_alpha</mat-icon>
+              </button>
+            </div>
+          }
         </div>
     </div>
-    
-    <div class="manage-list-buttons">
-        @for (mItem of managedItems; track mItem.id; let i = $index) {
-        <!-- <button mat-raised-button
-            [color]="mItem.wishlist && mItem.tradelist ? 'warn' : mItem[listType()] ? 'accent' : 'basic'"
-            [matBadge]="getItemQuantity(mItem, listType())" 
-            [matBadgeHidden]="!mItem[listType()]" 
-            (click)="onAdd(mItem)"
-            (contextmenu)="onHandleRemove($event, mItem)" 
-            (press)="onRemove(mItem)">
-            {{ mItem.name }}
-        </button> -->
 
+    @if (!showGrouped()) {
+    <div class="manage-list-buttons">
+        @for (mItem of managedItems(); track mItem.id) {
         <button mat-raised-button
             [color]="mItem.wishlist && mItem.tradelist ? 'warn' : mItem[listType()] ? 'accent' : 'basic'"
-            [matBadge]="getItemQuantity(mItem, listType())" 
-            [matBadgeHidden]="!mItem[listType()]" 
+            [matBadge]="getItemQuantity(mItem, listType())"
+            [matBadgeHidden]="!mItem[listType()]"
             (mousedown)="onPressStart($event, mItem)"
             (mouseup)="onPressEnd($event, mItem)"
             (touchstart)="onPressStart($event, mItem)"
@@ -43,8 +55,61 @@
         </button>
         }
     </div>
+    } @else {
+        <!-- <mat-accordion multi="true" class="manage-list-accordion">
+            @for (group of managedGroupedItems(); track group.section) {
+                <mat-expansion-panel expanded="true">
+                    <mat-expansion-panel-header>
+                        <mat-panel-title>
+                            {{ group.section }}
+                            <span class="item-count">&nbsp;({{ group.items.length }})</span>
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+
+                    <div class="section-items">
+                        @for (item of group.items; track item.id) {
+                            <button mat-raised-button
+                                [color]="item.wishlist && item.tradelist ? 'warn' : item[listType()] ? 'accent' : 'basic'"
+                                [matBadge]="getItemQuantity(item, listType())"
+                                [matBadgeHidden]="!item[listType()]"
+                                (mousedown)="onPressStart($event, item)"
+                                (mouseup)="onPressEnd($event, item)"
+                                (touchstart)="onPressStart($event, item)"
+                                (touchend)="onPressEnd($event, item)"
+                                (contextmenu)="onHandleRemove($event, item)">
+                                {{ item.name }}
+                            </button>
+                        }
+                    </div>
+                </mat-expansion-panel>
+            }
+        </mat-accordion> -->
+
+        <div class="manage-list-groups">
+          @for (group of managedGroupedItems(); track group.section) {
+            <section class="manage-list-group">
+              <h3>{{ group.section }}<span class="item-count">&nbsp;({{ group.items.length }})</span></h3>
+              <div class="manage-list-buttons">
+                  @for (item of group.items; track item.id) {
+                      <button mat-raised-button
+                          [color]="item.wishlist && item.tradelist ? 'warn' : item[listType()] ? 'accent' : 'basic'"
+                          [matBadge]="getItemQuantity(item, listType())"
+                          [matBadgeHidden]="!item[listType()]"
+                          (mousedown)="onPressStart($event, item)"
+                          (mouseup)="onPressEnd($event, item)"
+                          (touchstart)="onPressStart($event, item)"
+                          (touchend)="onPressEnd($event, item)"
+                          (contextmenu)="onHandleRemove($event, item)">
+                          {{ item.name }}
+                      </button>
+                  }
+              </div>
+            </section>
+          }
+        </div>
+    }
 
     <app-collection-manage-list-controls [typeSelected]="'botones'" [isSaving]="isSaving()"
-        (onSave)="onSave.emit(itemsToText(managedItems))"
+        (onSave)="onSave.emit(itemsToText(managedItems()))"
         (onChangeMode)="onChangeMode.emit($event)"></app-collection-manage-list-controls>
 </div>

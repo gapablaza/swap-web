@@ -24,6 +24,9 @@ export class CollectionManageTradelistComponent implements OnInit {
   items$ = this.store.select(collectionFeature.selectItems);
   isLoaded$ = this.store.select(collectionFeature.selectIsItemsLoaded);
   isProcessing$ = this.store.select(collectionFeature.selectIsProcessing);
+  hasSections$ = this.store.select(collectionFeature.selectHasSections);
+  showInSections$ = this.store.select(collectionFeature.selectShowInSections);
+  sectionsSortMode$ = this.store.select(collectionFeature.selectSectionsSortMode);
 
   typeSelected = 'botones';
 
@@ -41,5 +44,13 @@ export class CollectionManageTradelistComponent implements OnInit {
     this.store.dispatch(
       collectionActions.updateList({ listText: items, listType: 'tradelist' })
     );
+  }
+
+  onChangeSectionsSortMode(mode: 'position' | 'alphabetical') {
+    this.store.dispatch(collectionActions.setSectionsSortMode({ mode }));
+  }
+
+  onChangeShowInSections(show: boolean) {
+    this.store.dispatch(collectionActions.setShowInSections({ show }));
   }
 }

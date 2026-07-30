@@ -316,7 +316,7 @@ section.collection {
         align-items: baseline;
         justify-content: space-between;
         font-size: 0.88rem;
-    
+
         .controls-std-settings {
           display: flex;
           align-items: center;
@@ -334,7 +334,7 @@ section.collection {
         align-items: baseline;
         justify-content: space-between;
         font-size: 0.88rem;
-    
+
         .controls-std-settings {
           display: flex;
           align-items: center;
@@ -424,6 +424,24 @@ section.collection {
             color: var(--text-secondary);
           }
         }
+
+        .manage-list-options {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-bottom: 1rem;
+
+          .manage-list-options-checks,
+          .manage-list-options-groups {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+          }
+
+          .manage-list-options-groups {
+            margin-left: auto;
+          }
+        }
       }
 
       .manage-list-buttons {
@@ -473,6 +491,77 @@ section.collection {
           }
         }
       }
+
+      .manage-list-groups {
+        margin-top: 1rem;
+
+        // .manage-list-info {
+        //   background-color: rgba(0, 0, 0, 0.02);
+        //   border-radius: 4px;
+        //   padding: 1rem;
+        //   margin-bottom: 1rem;
+
+        //   p {
+        //     margin: 0.25rem 0;
+        //     font-size: 0.875rem;
+        //     color: rgba(0, 0, 0, 0.6);
+        //   }
+        // }
+
+        // .manage-list-options {
+        //   display: flex;
+        //   gap: 0.5rem;
+        //   margin-bottom: 1rem;
+
+        //   button {
+        //     flex: 1;
+        //   }
+        // }
+
+        .manage-list-group {
+          h3 {
+            margin-top: 1rem;
+            border-bottom: 1px solid;
+            // border-bottom-style: double;
+            border-color: #45be9c;
+            padding-bottom: 8px;
+          }
+        }
+
+        // .manage-list-accordion {
+        //   margin-bottom: 1rem;
+
+        //   mat-expansion-panel {
+        //     margin-bottom: 0.5rem;
+        //   }
+
+        //   mat-panel-title {
+        //     display: flex;
+        //     justify-content: space-between;
+        //     align-items: center;
+        //     width: 100%;
+
+        //     .item-count {
+        //       font-size: 0.875rem;
+        //       color: rgba(0, 0, 0, 0.6);
+        //       margin-left: 0.5rem;
+        //     }
+        //   }
+        // }
+
+        // .section-items {
+        //   display: grid;
+        //   grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        //   gap: 0.5rem;
+        //   padding: 1rem;
+
+        //   button {
+        //     width: 100%;
+        //     margin: 0;
+        //   }
+        // }
+      }
+
 
       .list-std {
 

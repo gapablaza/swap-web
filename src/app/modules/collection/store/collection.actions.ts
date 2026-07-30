@@ -159,5 +159,9 @@ export const collectionActions = createActionGroup({
       error: string;
       listType: 'wishlist' | 'tradelist';
     }>(),
+
+    // Set sections sort mode
+    'Set Show In Sections': props<{ show: boolean }>(),
+    'Set Sections Sort Mode': props<{ mode: 'position' | 'alphabetical' }>(),
   },
 });

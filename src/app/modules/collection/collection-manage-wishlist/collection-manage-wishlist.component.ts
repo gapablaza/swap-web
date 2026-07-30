@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, effect, ChangeDetectorRef } from '@angular/core';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { AsyncPipe } from '@angular/common';
 import { Store } from '@ngrx/store';
@@ -24,6 +24,9 @@ export class CollectionManageWishlistComponent implements OnInit {
   items$ = this.store.select(collectionFeature.selectItems);
   isLoaded$ = this.store.select(collectionFeature.selectIsItemsLoaded);
   isProcessing$ = this.store.select(collectionFeature.selectIsProcessing);
+  hasSections$ = this.store.select(collectionFeature.selectHasSections);
+  showInSections$ = this.store.select(collectionFeature.selectShowInSections);
+  sectionsSortMode$ = this.store.select(collectionFeature.selectSectionsSortMode);
 
   typeSelected = 'botones';
 
@@ -41,5 +44,13 @@ export class CollectionManageWishlistComponent implements OnInit {
     this.store.dispatch(
       collectionActions.updateList({ listText: items, listType: 'wishlist' })
     );
+  }
+
+  onChangeSectionsSortMode(mode: 'position' | 'alphabetical') {
+    this.store.dispatch(collectionActions.setSectionsSortMode({ mode }));
+  }
+
+  onChangeShowInSections(show: boolean) {
+    this.store.dispatch(collectionActions.setShowInSections({ show }));
   }
 }
