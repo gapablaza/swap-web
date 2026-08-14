@@ -140,9 +140,9 @@ export class UserEvaluationsListComponent {
     this.pageSelected.set(page);
   }
 
-  showReportDialog(evaluationId: number) {
-    this.onShowReportDialog.emit(evaluationId);
-  }
+  // showReportDialog(evaluationId: number) {
+  //   this.onShowReportDialog.emit(evaluationId);
+  // }
 
   showPreviousEvaluations(previousEvaluations: Evaluation[]) {
     this.onShowPreviousEvaluations.emit(previousEvaluations);

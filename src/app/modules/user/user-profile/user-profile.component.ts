@@ -40,6 +40,7 @@ import { SanitizeHtmlPipe } from '../../../shared/pipes/sanitize-html.pipe';
 import { DaysSinceLoginDirective } from '../../../shared/directives/days-since-login.directive';
 import { ReportComponent } from 'src/app/shared/components/report/report.component';
 import { UserVoteComponent } from '../user-vote/user-vote.component';
+import { TrustBadgeComponent } from 'src/app/shared/components/trust-badge/trust-badge.component';
 import { authFeature } from '../../auth/store/auth.state';
 import { userFeature } from '../store/user.state';
 import { userActions } from '../store/user.actions';
@@ -64,6 +65,7 @@ import { userActions } from '../store/user.actions';
     MatProgressSpinnerModule,
 
     UserVoteComponent,
+    TrustBadgeComponent,
     DaysSinceLoginDirective,
     SanitizeHtmlPipe,
     SlugifyPipe,

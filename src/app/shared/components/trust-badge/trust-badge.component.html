@@ -1,0 +1,89 @@
+@if (metadata(); as metadata) {
+  @if (extended()) {
+    <button
+      type="button"
+      class="trust-badge trust-badge--extended"
+      [ngClass]="metadata.cssClass"
+      [attr.aria-label]="metadata.label + '. Ver información'"
+      [title]="metadata.label"
+      (click)="openInfo()">
+
+      <mat-icon aria-hidden="true">
+        {{ metadata.icon }}
+      </mat-icon>
+
+      <span class="trust-badge__label">
+        {{ metadata.label }}
+      </span>
+    </button>
+  } @else {
+    <span
+      class="trust-badge trust-badge--simple"
+      [ngClass]="[metadata.cssClass]"
+      [attr.aria-label]="metadata.label"
+      [title]="metadata.label">
+      <mat-icon aria-hidden="true">{{ metadata.icon }}</mat-icon>
+    </span>
+  }
+}
+
+<ng-template #showInfoDialog let-data>
+    <mat-dialog-content class="trust-dialog">
+
+      <p class="trust-dialog--start">
+        Estas insignias (badge) ayudan a identificar a los usuarios
+        que han alcanzado determinados niveles de confiabilidad
+        según su Trust Score.
+      </p>
+
+      <section
+        class="trust-info"
+        [class.trust-info--highlighted]="data === 'recommended'">
+
+        <div class="trust-info__title">
+          <mat-icon aria-hidden="true">verified</mat-icon>
+
+          <h3>Usuario recomendado</h3>
+        </div>
+
+        <p>
+          Un usuario recomendado es aquel que, gracias a su actividad
+           y comportamiento en la aplicación, ha demostrado un nivel de
+            confianza superior al habitual y puede ser considerado un
+             usuario confiable para realizar intercambios.
+        </p>
+
+      </section>
+
+      <section
+        class="trust-info trust-info--featured"
+        [class.trust-info--highlighted]="data === 'featured'">
+
+        <div class="trust-info__title">
+          <mat-icon aria-hidden="true">verified</mat-icon>
+
+          <h3>Usuario destacado</h3>
+        </div>
+
+        <p>
+          Un usuario destacado no solo demuestra un alto nivel de actividad
+           y confianza en sus interacciones con otros usuarios, sino que además
+            sobresale por su participación y colaboración con la comunidad y el
+             crecimiento de la aplicación.
+        </p>
+
+      </section>
+
+      <a
+        href="https://trello.com/c/TZguN8Or/108-lanzamiento-trust-score"
+        target="_blank"
+        rel="noopener noreferrer">
+        Puedes conocer más detalles sobre cómo funciona el Trust Score
+        presionando aquí.
+      </a>
+
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+        <button mat-button mat-dialog-close>Cerrar</button>
+    </mat-dialog-actions>
+</ng-template>

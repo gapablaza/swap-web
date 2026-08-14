@@ -16,6 +16,7 @@ import {
   ReportService,
   SearchService,
   SEOService,
+  TrustScoreService,
   UserPersistenceService,
   UserService,
 } from './services';
@@ -41,6 +42,7 @@ import { UIService } from '../shared';
     PublisherService,
     ReportService,
     SearchService,
+    TrustScoreService,
     UserPersistenceService,
     UserService,
   ],

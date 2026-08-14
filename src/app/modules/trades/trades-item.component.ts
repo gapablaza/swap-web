@@ -10,6 +10,7 @@ import {
   TradesUser,
 } from 'src/app/core';
 import { DaysSinceLoginDirective, SlugifyPipe } from 'src/app/shared';
+import { TrustBadgeComponent } from 'src/app/shared/components/trust-badge/trust-badge.component';
 
 @Component({
   selector: 'app-trades-item',
@@ -25,6 +26,7 @@ import { DaysSinceLoginDirective, SlugifyPipe } from 'src/app/shared';
     MatIconModule,
 
     DaysSinceLoginDirective,
+    TrustBadgeComponent,
     SlugifyPipe,
   ],
 })

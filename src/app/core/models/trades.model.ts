@@ -29,6 +29,7 @@ export interface TradesUser {
         negatives: number,
         positives: number,
         tradesWithUser: number,
+        trustScore: number,
     },
     order: number,
 }

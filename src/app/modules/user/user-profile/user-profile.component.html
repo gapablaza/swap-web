@@ -54,7 +54,10 @@
 
     <div class="user-main">
       <h1>{{ (user$ | async)?.displayName }}</h1>
-      <p class="subtitle">ID de usuario: <strong>{{ (user$ | async)?.id }}</strong></p>
+      <p class="subtitle">
+        ID de usuario: <strong>{{ (user$ | async)?.id }}</strong>
+        <app-trust-badge [trustScore]="(user$ | async)?.trustScore" [extended]="true"></app-trust-badge>
+      </p>
 
       @if ((user$ | async)?.bio) {
       <p class="user-description" [innerHTML]="(user$ | async)?.bio | sanitizeHtml"></p>
@@ -202,7 +205,7 @@
       <li>
         <a class="nav-vert-std-a" [routerLink]="['./evaluation']">
           <div>
-            Evaluaciones recibidas&nbsp;
+            Evaluaciones recibidas&nbsp;(OPCIÓN DESCONTINUADA)
             @if (((user$ | async)?.userSummary?.positives || 0) > 0) {
             <span class="positives-label">+{{ (user$ |
               async)?.userSummary?.positives
@@ -244,7 +247,7 @@
       <p>Busca <strong>{{ (user$ | async)?.userSummary?.wishing | number:'':'es' }}</strong> ítems, cambia <strong>{{
           (user$ | async)?.userSummary?.trading |
           number:'':'es' }}</strong> ítems</p>
-      <p>Cuenta creada el {{ (user$ | async)?.registration | date:'dd/MM/YYYY' }} {{ (user$ | async)?.trustScore }}</p>
+      <p>Cuenta creada el {{ (user$ | async)?.registration | date:'dd/MM/YYYY' }}</p>
     </div>
   </div>
 </section>

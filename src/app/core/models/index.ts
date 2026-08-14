@@ -13,4 +13,5 @@ export * from './suggest.model';
 export * from './tops.model';
 export * from './trades.model';
 export * from './tradesWithUser.model';
+export * from './trustScore.model';
 export * from './user.model';

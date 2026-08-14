@@ -20,7 +20,10 @@
             <span class="pro-label">PRO</span>
             }
             <h1 class="">{{ (user$ | async)?.displayName }}</h1>
-            <p class="subtitle">ID de usuario: <strong>{{ (user$ | async)?.id }}</strong></p>
+            <p class="subtitle">
+              ID de usuario: <strong>{{ (user$ | async)?.id }}</strong>
+            <app-trust-badge [trustScore]="(user$ | async)?.trustScore"></app-trust-badge>
+            </p>
         </div>
     </div>
 </div>

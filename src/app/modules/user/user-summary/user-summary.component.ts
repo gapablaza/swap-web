@@ -9,6 +9,7 @@ import { DEFAULT_USER_PROFILE_IMG } from 'src/app/core';
 import { UIService } from 'src/app/shared';
 import { userFeature } from '../store/user.state';
 import { AdLoaderComponent } from 'src/app/shared/components/ad-loader/ad-loader.component';
+import { TrustBadgeComponent } from 'src/app/shared/components/trust-badge/trust-badge.component';
 
 @Component({
   selector: 'app-user-summary',
@@ -23,6 +24,7 @@ import { AdLoaderComponent } from 'src/app/shared/components/ad-loader/ad-loader
     MatIconModule,
 
     AdLoaderComponent,
+    TrustBadgeComponent,
   ],
 })
 export class UserSummaryComponent {

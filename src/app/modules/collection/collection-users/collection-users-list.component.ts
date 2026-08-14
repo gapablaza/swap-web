@@ -22,6 +22,7 @@ import { orderBy } from 'lodash-es';
 import { Collection, DEFAULT_USER_PROFILE_IMG, User } from 'src/app/core';
 import { DaysSinceLoginDirective, SanitizeHtmlPipe } from 'src/app/shared';
 import { PaginationComponent } from 'src/app/shared/components/pagination/pagination.component';
+import { TrustBadgeComponent } from 'src/app/shared/components/trust-badge/trust-badge.component';
 
 @Component({
   selector: 'app-collection-users-list',
@@ -43,6 +44,7 @@ import { PaginationComponent } from 'src/app/shared/components/pagination/pagina
 
     PaginationComponent,
     DaysSinceLoginDirective,
+    TrustBadgeComponent,
     SanitizeHtmlPipe,
   ],
 })

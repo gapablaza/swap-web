@@ -12,6 +12,7 @@ import { DEFAULT_USER_PROFILE_IMG, Pagination, User } from 'src/app/core';
 import { SanitizeHtmlPipe } from '../../../shared/pipes/sanitize-html.pipe';
 import { DaysSinceLoginDirective } from '../../../shared/directives/days-since-login.directive';
 import { PaginationComponent } from 'src/app/shared/components/pagination/pagination.component';
+import { TrustBadgeComponent } from 'src/app/shared/components/trust-badge/trust-badge.component';
 
 @Component({
   selector: 'app-search-user',
@@ -32,6 +33,7 @@ import { PaginationComponent } from 'src/app/shared/components/pagination/pagina
     DaysSinceLoginDirective,
     SanitizeHtmlPipe,
     PaginationComponent,
+    TrustBadgeComponent,
   ],
 })
 export class SearchUserComponent implements OnInit {

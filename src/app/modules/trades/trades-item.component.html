@@ -30,6 +30,7 @@
                     </div>
                     <div class="trades-user-meta custom-separator">
                         <span>ID {{ userData.id }}</span>
+                        <app-trust-badge [trustScore]="userData.trustScore"></app-trust-badge>
                         <span>{{ userData.location_city }}, {{ userData.location_country }}</span>
                         <span appDaysSinceLogin="{{ userData.daysSinceLogin }}"></span>
                     </div>
@@ -62,7 +63,7 @@
                 Tiene <strong>{{ col.totalSearching }}</strong> ítems que tú buscas:
                 @for (item of col.searching; track item.id; let isLast = $last) {
                 <span>
-                    <span [ngClass]="[authUserPro() ? 
+                    <span [ngClass]="[authUserPro() ?
                             'item-difficulty-' + item.difficultyCategoryId : '', item.unique ? 'item-unique' : '']">{{
                         item.name
                         }}</span>
@@ -77,7 +78,7 @@
                 Busca <strong>{{ col.totalTrading }}</strong> ítems que tú cambias:
                 @for (item of col.trading; track item.id; let isLast = $last) {
                 <span>
-                    <span [ngClass]="authUserPro() ? 
+                    <span [ngClass]="authUserPro() ?
                             'item-difficulty-' + item.difficultyCategoryId : ''">{{
                         item.name
                         }}</span>

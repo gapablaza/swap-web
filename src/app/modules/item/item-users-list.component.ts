@@ -9,6 +9,7 @@ import { RouterLink } from '@angular/router';
 
 import { DEFAULT_USER_PROFILE_IMG, User } from 'src/app/core';
 import { DaysSinceLoginDirective, SanitizeHtmlPipe } from 'src/app/shared';
+import { TrustBadgeComponent } from 'src/app/shared/components/trust-badge/trust-badge.component';
 
 @Component({
   selector: 'app-item-users-list',
@@ -26,6 +27,7 @@ import { DaysSinceLoginDirective, SanitizeHtmlPipe } from 'src/app/shared';
 
     SanitizeHtmlPipe,
     DaysSinceLoginDirective,
+    TrustBadgeComponent,
   ],
 })
 export class ItemUsersListComponent {

@@ -127,7 +127,8 @@ $my-theme: mat.m2-define-light-theme((
   'styles/components/report',
   'styles/components/snackbar',
   'styles/components/tables',
-  'styles/components/trades';
+  'styles/components/trades',
+  'styles/components/trust-score';
 
 // 6. Page-specific styles
 @import

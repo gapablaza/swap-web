@@ -12,5 +12,6 @@ export * from './publisher.service';
 export * from './report.service';
 export * from './search.service';
 export * from './seo.service';
+export * from './trust-score.service';
 export * from './user-persistence.service';
 export * from './user.service';

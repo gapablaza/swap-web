@@ -2,12 +2,33 @@
   <app-user-summary [showBackButton]="true"></app-user-summary>
   @if (isLoaded$ | async) {
   <div class="user-evaluations flex-full">
+
+    <div class="alert alert-warning">
+        <div class="alert-container">
+            <div class="alert-content">
+                <div class="alert-title">Atención</div>
+                <div class="alert-message">
+                    <p>
+                        Las evaluaciones de usuarios ya no se encuentran disponibles. Esta funcionalidad ha sido
+                        reemplazada por el nuevo sistema <strong>Trust Score</strong>, diseñado para reflejar de mejor manera la
+                        confiabilidad de los usuarios.
+                    </p>
+                    <p>
+                        Las evaluaciones realizadas anteriormente se mantendrán temporalmente solo como <strong>referencia
+                        histórica</strong> y dejarán de estar disponibles próximamente.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
     <app-user-evaluations-list [evaluations]="evaluations()" [disabled]="disabled()"
       [evaluatedRecently]="evaluatedRecently()" [authUser]="authUser()"
       (onShowPreviousEvaluations)="onShowPreviousEvaluations($event)" (onShowReportDialog)="onShowReportDialog($event)"
       (onNavigateToForm)="onNavigateToForm()"></app-user-evaluations-list>
 
-    <div id="evaluation" class="card2 add-evaluation">
+    <!-- <div id="evaluation" class="card2 add-evaluation">
       @if (!(isAuth$ | async)) {
       <div class="alert alert-info">
         <div class="alert-container">
@@ -88,7 +109,7 @@
       </div>
       }
 
-    </div>
+    </div> -->
   </div>
   } @else {
   <div class="loading-indicator">

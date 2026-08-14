@@ -8,13 +8,13 @@
 </h1>
 
 <div class="card">
-    @if (!disabled() && !evaluatedRecently()) {
+    <!-- @if (!disabled() && !evaluatedRecently()) {
     <div class="main-action">
         <a class="btn" mat-raised-button color="accent" (click)="onNavigateToForm.emit()">
             <mat-icon>library_books</mat-icon> Registrar evaluación
         </a>
     </div>
-    }
+    } -->
 
     @if (evaluations().length) {
     <div class="controls-std">
@@ -93,12 +93,12 @@
                         'evaluation-negative': evaluation.evaluationTypeId == 2
                     }">
                         <p>{{ evaluation.description }}</p>
-                        @if ((authUser().id) && (authUser().id != evaluation.user.data.id)) {
+                        <!-- @if ((authUser().id) && (authUser().id != evaluation.user.data.id)) {
                         <button aria-label="Reportar evaluación" mat-icon-button
                             (click)="showReportDialog(evaluation.id)">
                             <mat-icon class="only-icon-button">priority_high</mat-icon>
                         </button>
-                        }
+                        } -->
                     </div>
                     @let prevQ = evaluation.previousEvaluationsData?.length || 0;
                     @if (prevQ > 0 && evaluation.previousEvaluationsData) {

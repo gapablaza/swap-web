@@ -89,6 +89,7 @@
                     </div>
                     <div class="list-item-meta custom-separator">
                         <span>ID {{ user.id }}</span>
+                        <app-trust-badge [trustScore]="user.trustScore"></app-trust-badge>
                         <span>{{ user.location || 'Sin especificar' }}</span>
                         <span appDaysSinceLogin="{{ user.collectionData?.daysSinceUpdate }}"
                             [preText]="'Actualizado '"></span>
