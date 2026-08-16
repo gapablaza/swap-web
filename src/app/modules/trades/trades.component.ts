@@ -1,11 +1,10 @@
 import { Component, effect, OnDestroy, OnInit } from '@angular/core';
 import {
   registerLocaleData,
-  NgClass,
   DecimalPipe,
   AsyncPipe,
 } from '@angular/common';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import es from '@angular/common/locales/es';
 import { Subscription } from 'rxjs';
@@ -17,8 +16,6 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Store } from '@ngrx/store';
 
-import { SlugifyPipe } from '../../shared/pipes/slugify.pipe';
-import { DaysSinceLoginDirective } from '../../shared/directives/days-since-login.directive';
 import { DEFAULT_COLLECTION_IMG, DEFAULT_USER_PROFILE_IMG } from 'src/app/core';
 import { authFeature } from '../auth/store/auth.state';
 import { TradesStore } from './trades.store';
@@ -38,8 +35,6 @@ export interface IFilters {
     selector: 'app-trades',
     templateUrl: './trades.component.html',
     imports: [
-        RouterLink,
-        NgClass,
         FormsModule,
         AsyncPipe,
         DecimalPipe,
@@ -49,8 +44,6 @@ export interface IFilters {
         MatOptionModule,
         MatProgressSpinnerModule,
         MatSelectModule,
-        SlugifyPipe,
-        DaysSinceLoginDirective,
         TradesItemComponent,
         PaginationComponent,
         AdLoaderComponent,

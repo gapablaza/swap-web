@@ -8,11 +8,11 @@ import {
 import { filter, Subscription, tap } from 'rxjs';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { AsyncPipe } from '@angular/common';
+import { SlugifyPipe } from 'src/app/shared/pipes/slugify.pipe';
 import { Store } from '@ngrx/store';
 
 import { SEOService } from 'src/app/core';
 import { environment } from 'src/environments/environment';
-import { SlugifyPipe } from 'src/app/shared';
 import { CollectionSummaryComponent } from '../collection-summary/collection-summary.component';
 import { CollectionUsersListComponent } from './collection-users-list.component';
 import { collectionFeature } from '../store/collection.state';
@@ -25,7 +25,6 @@ import { collectionActions } from '../store/collection.actions';
     imports: [
         MatProgressSpinnerModule,
         AsyncPipe,
-        SlugifyPipe,
         CollectionSummaryComponent,
         CollectionUsersListComponent,
     ]

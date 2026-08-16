@@ -164,8 +164,7 @@ export class CollectionUsersListComponent {
       () => {
         this.searchText();
         this.pageSelected.set(1);
-      },
-      { allowSignalWrites: true }
+      }
     );
   }
 }

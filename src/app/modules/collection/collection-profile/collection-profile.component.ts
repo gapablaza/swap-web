@@ -37,7 +37,6 @@ import { CollectionProfileTradesComponent } from './collection-profile-trades.co
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         AsyncPipe,
-        NgOptimizedImage,
         MatButtonModule,
         MatIconModule,
         CollectionProfileHeaderComponent,

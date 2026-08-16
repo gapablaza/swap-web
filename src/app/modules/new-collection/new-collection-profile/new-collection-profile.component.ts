@@ -18,7 +18,7 @@ import {
   ReactiveFormsModule,
 } from '@angular/forms';
 import { Subscription } from 'rxjs';
-import { Location, NgClass, DatePipe, AsyncPipe } from '@angular/common';
+import { Location, DatePipe, AsyncPipe } from '@angular/common';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
@@ -47,7 +47,6 @@ import { NewCollectionCommentsComponent } from '../new-collection-comments/new-c
         AsyncPipe,
         DatePipe,
         FormsModule,
-        NgClass,
         ReactiveFormsModule,
         RouterLink,
         MatButtonModule,

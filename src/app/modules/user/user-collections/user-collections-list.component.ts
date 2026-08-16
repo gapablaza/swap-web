@@ -191,8 +191,7 @@ export class UserCollectionsListComponent {
         this.searchText();
         this.hideCompleted();
         this.pageSelected.set(1);
-      },
-      { allowSignalWrites: true }
+      }
     );
   }
 }

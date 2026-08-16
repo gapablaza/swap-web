@@ -191,8 +191,7 @@ export class CollectionMediaGridComponent {
       () => {
         this.searchText();
         this.pageSelected.set(1);
-      },
-      { allowSignalWrites: true }
+      }
     );
 
     this.lightboxRef.setConfig({

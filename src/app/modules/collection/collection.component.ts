@@ -8,7 +8,7 @@ import { collectionActions } from './store/collection.actions';
 @Component({
     selector: 'app-collection',
     templateUrl: './collection.component.html',
-    styles: `@import './src/styles/pages/_collection.scss';`,
+    styleUrls: ['./collection.component.scss'],
     encapsulation: ViewEncapsulation.None,
     imports: [RouterOutlet]
 })

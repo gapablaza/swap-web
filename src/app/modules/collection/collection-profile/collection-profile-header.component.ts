@@ -1,4 +1,3 @@
-import { NgOptimizedImage } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -21,7 +20,6 @@ import { Collection } from 'src/app/core';
     selector: 'app-collection-profile-header',
     templateUrl: 'collection-profile-header.component.html',
     imports: [
-        NgOptimizedImage,
         RouterLink,
         MatButtonModule,
         MatDialogModule,

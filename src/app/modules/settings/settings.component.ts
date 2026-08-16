@@ -13,7 +13,7 @@ import { settingsActions } from './store/settings.actions';
 @Component({
     selector: 'app-settings',
     templateUrl: './settings.component.html',
-    styles: `@import './src/styles/pages/_settings.scss';`,
+    styleUrls: ['./settings.component.scss'],
     encapsulation: ViewEncapsulation.None,
     imports: [
         RouterLink,

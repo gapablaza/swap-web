@@ -30,7 +30,6 @@ import { orderBy } from 'lodash-es';
 import { MatInputModule } from '@angular/material/input';
 
 import { Collection, DEFAULT_COLLECTION_IMG } from 'src/app/core';
-import { SanitizeHtmlPipe } from 'src/app/shared';
 import { PaginationComponent } from 'src/app/shared/components/pagination/pagination.component';
 import { OfflineCollectionDetailsComponent } from './offline-collection-details/offline-collection-details.component';
 import { offlineFeature } from './store/offline.state';
@@ -54,7 +53,6 @@ import { offlineActions } from './store/offline.actions';
         MatSlideToggleModule,
         MatProgressSpinnerModule,
         PaginationComponent,
-        SanitizeHtmlPipe,
     ]
 })
 export class OfflineComponent implements OnDestroy {
@@ -223,8 +221,7 @@ export class OfflineComponent implements OnDestroy {
         this.searchText();
         this.hideCompleted();
         this.pageSelected.set(1);
-      },
-      { allowSignalWrites: true }
+      }
     );
   }
 

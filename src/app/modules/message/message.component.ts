@@ -22,7 +22,7 @@ import { messagesActions } from './store/message.actions';
 @Component({
     selector: 'app-message',
     templateUrl: './message.component.html',
-    styles: `@import './src/styles/pages/_message.scss';`,
+    styleUrls: ['./message.component.scss'],
     encapsulation: ViewEncapsulation.None,
     imports: [RouterOutlet, MatDialogModule, MatButtonModule]
 })

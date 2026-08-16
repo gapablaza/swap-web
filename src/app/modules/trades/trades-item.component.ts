@@ -1,4 +1,4 @@
-import { AsyncPipe, DecimalPipe, NgClass } from '@angular/common';
+import { DecimalPipe, NgClass } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -18,7 +18,6 @@ import { TrustBadgeComponent } from 'src/app/shared/components/trust-badge/trust
     imports: [
         RouterLink,
         NgClass,
-        AsyncPipe,
         DecimalPipe,
         MatButtonModule,
         MatIconModule,

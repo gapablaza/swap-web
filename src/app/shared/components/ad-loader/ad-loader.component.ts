@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { AsyncPipe } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Store } from '@ngrx/store';
 import { filter, map, switchMap, tap } from 'rxjs';
@@ -25,7 +24,7 @@ import { authFeature } from 'src/app/modules/auth/store/auth.state';
     }
   `,
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [AsyncPipe, AdsModule]
+    imports: [AdsModule]
 })
 export class AdLoaderComponent {
   adSlot = input.required<number>();

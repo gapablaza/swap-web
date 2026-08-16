@@ -153,8 +153,7 @@ export class UserEvaluationsListComponent {
         this.searchText();
         this.typeSelected();
         this.pageSelected.set(1);
-      },
-      { allowSignalWrites: true }
+      }
     );
   }
 }

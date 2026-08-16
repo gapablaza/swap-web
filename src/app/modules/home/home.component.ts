@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
-import { AsyncPipe, NgIf } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 
 import { HomeStore } from './home.store';
 import { ListCollectionsComponent } from './list-collections/list-collections.component';
@@ -15,7 +15,6 @@ import { HomePlaceholderComponent } from './home-placeholder.component';
     providers: [HomeStore],
     imports: [
         AsyncPipe,
-        NgIf,
         HomeFeedsComponent,
         HomePlaceholderComponent,
         ListCollectionsComponent,

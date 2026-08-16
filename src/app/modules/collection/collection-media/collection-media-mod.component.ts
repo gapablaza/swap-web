@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
-import { RouterLink } from '@angular/router';
 
 import { Media } from 'src/app/core';
 import { environment } from 'src/environments/environment';
@@ -17,7 +16,7 @@ import { environment } from 'src/environments/environment';
     selector: 'app-collection-media-mod',
     templateUrl: './collection-media-mod.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    imports: [RouterLink, MatButtonModule, MatIconModule, DatePipe]
+    imports: [MatButtonModule, MatIconModule, DatePipe]
 })
 export class CollectionMediaModComponent {
   @Input() imagesForModeration: Media[] = [];

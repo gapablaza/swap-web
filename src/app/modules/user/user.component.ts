@@ -8,7 +8,7 @@ import { Subscription, map } from 'rxjs';
 @Component({
     selector: 'app-user',
     templateUrl: './user.component.html',
-    styles: `@import './src/styles/pages/_user.scss';`,
+    styleUrls: ['./user.component.scss'],
     encapsulation: ViewEncapsulation.None,
     imports: [RouterOutlet]
 })
