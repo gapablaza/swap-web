@@ -19,20 +19,18 @@ import { authActions } from '../store/auth.actions';
 import { authFeature } from '../store/auth.state';
 
 @Component({
-  selector: 'app-login',
-  templateUrl: './login.component.html',
-  standalone: true,
-  imports: [
-    RouterLink,
-    FormsModule,
-    AsyncPipe,
-
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
-    MatIconModule,
-    GoogleSigninButtonModule,
-  ],
+    selector: 'app-login',
+    templateUrl: './login.component.html',
+    imports: [
+        RouterLink,
+        FormsModule,
+        AsyncPipe,
+        MatFormFieldModule,
+        MatInputModule,
+        MatButtonModule,
+        MatIconModule,
+        GoogleSigninButtonModule,
+    ]
 })
 export class LoginComponent implements OnInit, OnDestroy {
   isProcessing$ = this.store.select(authFeature.selectIsProcessing);

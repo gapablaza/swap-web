@@ -37,28 +37,25 @@ import { offlineFeature } from './store/offline.state';
 import { offlineActions } from './store/offline.actions';
 
 @Component({
-  selector: 'app-offline',
-  templateUrl: './offline.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    DatePipe,
-    DecimalPipe,
-    NgClass,
-    FormsModule,
-    RouterLink,
-
-    MatButtonModule,
-    MatFormFieldModule,
-    MatIconModule,
-    MatInputModule,
-    MatSelectModule,
-    MatSlideToggleModule,
-    MatProgressSpinnerModule,
-
-    PaginationComponent,
-    SanitizeHtmlPipe,
-  ],
+    selector: 'app-offline',
+    templateUrl: './offline.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        DatePipe,
+        DecimalPipe,
+        NgClass,
+        FormsModule,
+        RouterLink,
+        MatButtonModule,
+        MatFormFieldModule,
+        MatIconModule,
+        MatInputModule,
+        MatSelectModule,
+        MatSlideToggleModule,
+        MatProgressSpinnerModule,
+        PaginationComponent,
+        SanitizeHtmlPipe,
+    ]
 })
 export class OfflineComponent implements OnDestroy {
   isLoaded = this.store.selectSignal(

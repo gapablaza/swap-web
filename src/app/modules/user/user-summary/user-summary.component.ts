@@ -12,20 +12,17 @@ import { AdLoaderComponent } from 'src/app/shared/components/ad-loader/ad-loader
 import { TrustBadgeComponent } from 'src/app/shared/components/trust-badge/trust-badge.component';
 
 @Component({
-  selector: 'app-user-summary',
-  templateUrl: './user-summary.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    RouterLink,
-    AsyncPipe,
-
-    MatButtonModule,
-    MatIconModule,
-
-    AdLoaderComponent,
-    TrustBadgeComponent,
-  ],
+    selector: 'app-user-summary',
+    templateUrl: './user-summary.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        RouterLink,
+        AsyncPipe,
+        MatButtonModule,
+        MatIconModule,
+        AdLoaderComponent,
+        TrustBadgeComponent,
+    ]
 })
 export class UserSummaryComponent {
   @Input() showBackButton = false;

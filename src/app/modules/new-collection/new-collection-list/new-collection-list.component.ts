@@ -20,25 +20,22 @@ import { newCollectionFeature } from '../store/new-collection.state';
 import { newCollectionActions } from '../store/new-collection.actions';
 
 @Component({
-  selector: 'app-new-collection-list',
-  templateUrl: './new-collection-list.component.html',
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    FormsModule,
-    RouterLink,
-
-    MatButtonModule,
-    MatFormFieldModule,
-    MatIconModule,
-    MatInputModule,
-    MatOptionModule,
-    MatProgressSpinnerModule,
-    MatSelectModule,
-
-    LinebreaksPipe,
-    PaginationComponent,
-  ],
+    selector: 'app-new-collection-list',
+    templateUrl: './new-collection-list.component.html',
+    imports: [
+        AsyncPipe,
+        FormsModule,
+        RouterLink,
+        MatButtonModule,
+        MatFormFieldModule,
+        MatIconModule,
+        MatInputModule,
+        MatOptionModule,
+        MatProgressSpinnerModule,
+        MatSelectModule,
+        LinebreaksPipe,
+        PaginationComponent,
+    ]
 })
 export class NewCollectionListComponent implements OnInit, OnDestroy {
   newCollections$ = this.store.select(

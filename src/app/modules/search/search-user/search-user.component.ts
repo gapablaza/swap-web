@@ -15,26 +15,23 @@ import { PaginationComponent } from 'src/app/shared/components/pagination/pagina
 import { TrustBadgeComponent } from 'src/app/shared/components/trust-badge/trust-badge.component';
 
 @Component({
-  selector: 'app-search-user',
-  templateUrl: './search-user.component.html',
-  standalone: true,
-  imports: [
-    NgClass,
-    RouterLink,
-    FormsModule,
-    DecimalPipe,
-
-    MatButtonModule,
-    MatFormFieldModule,
-    MatIconModule,
-    MatOptionModule,
-    MatSelectModule,
-
-    DaysSinceLoginDirective,
-    SanitizeHtmlPipe,
-    PaginationComponent,
-    TrustBadgeComponent,
-  ],
+    selector: 'app-search-user',
+    templateUrl: './search-user.component.html',
+    imports: [
+        NgClass,
+        RouterLink,
+        FormsModule,
+        DecimalPipe,
+        MatButtonModule,
+        MatFormFieldModule,
+        MatIconModule,
+        MatOptionModule,
+        MatSelectModule,
+        DaysSinceLoginDirective,
+        SanitizeHtmlPipe,
+        PaginationComponent,
+        TrustBadgeComponent,
+    ]
 })
 export class SearchUserComponent implements OnInit {
   users = input.required<User[]>();

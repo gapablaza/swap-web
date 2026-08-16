@@ -39,20 +39,18 @@ import { UIService } from 'src/app/shared';
 import { authFeature } from '../../auth/store/auth.state';
 
 @Component({
-  selector: 'app-header',
-  templateUrl: './header.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    FormsModule,
-    RouterLink,
-
-    MatButtonModule,
-    MatFormFieldModule,
-    MatIconModule,
-    MatToolbarModule,
-  ],
+    selector: 'app-header',
+    templateUrl: './header.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        AsyncPipe,
+        FormsModule,
+        RouterLink,
+        MatButtonModule,
+        MatFormFieldModule,
+        MatIconModule,
+        MatToolbarModule,
+    ]
 })
 export class HeaderComponent implements OnInit, OnDestroy {
   @Output() sidenavToggle = new EventEmitter<void>();

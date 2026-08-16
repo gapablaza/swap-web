@@ -13,10 +13,9 @@ import { publisherActions } from '../store/publisher.actions';
 import { PublisherProfileInfoComponent } from './publisher-profile-info.component';
 
 @Component({
-  selector: 'app-publisher-profile',
-  templateUrl: './publisher-profile.component.html',
-  standalone: true,
-  imports: [MatProgressSpinnerModule, AsyncPipe, PublisherProfileInfoComponent],
+    selector: 'app-publisher-profile',
+    templateUrl: './publisher-profile.component.html',
+    imports: [MatProgressSpinnerModule, AsyncPipe, PublisherProfileInfoComponent]
 })
 export class PublisherProfileComponent implements OnInit, OnDestroy {
   publisher$ = this.store.select(publisherFeature.selectPublisher);

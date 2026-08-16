@@ -25,28 +25,25 @@ import { PaginationComponent } from 'src/app/shared/components/pagination/pagina
 import { TrustBadgeComponent } from 'src/app/shared/components/trust-badge/trust-badge.component';
 
 @Component({
-  selector: 'app-collection-users-list',
-  templateUrl: 'collection-users-list.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    FormsModule,
-    NgClass,
-    RouterLink,
-    DecimalPipe,
-
-    MatIconModule,
-    MatInputModule,
-    MatButtonModule,
-    MatFormFieldModule,
-    MatOptionModule,
-    MatSelectModule,
-
-    PaginationComponent,
-    DaysSinceLoginDirective,
-    TrustBadgeComponent,
-    SanitizeHtmlPipe,
-  ],
+    selector: 'app-collection-users-list',
+    templateUrl: 'collection-users-list.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        FormsModule,
+        NgClass,
+        RouterLink,
+        DecimalPipe,
+        MatIconModule,
+        MatInputModule,
+        MatButtonModule,
+        MatFormFieldModule,
+        MatOptionModule,
+        MatSelectModule,
+        PaginationComponent,
+        DaysSinceLoginDirective,
+        TrustBadgeComponent,
+        SanitizeHtmlPipe,
+    ]
 })
 export class CollectionUsersListComponent {
   @Input() collection!: Collection;

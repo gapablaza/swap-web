@@ -19,23 +19,21 @@ import { modFeature } from '../store/mod.state';
 import { modActions } from '../store/mod.actions';
 
 @Component({
-  selector: 'app-mod-publish',
-  templateUrl: './mod-publish.component.html',
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    DatePipe,
-    RouterLink,
-    FormsModule,
-    ReactiveFormsModule,
-
-    MatButtonModule,
-    MatDialogModule,
-    MatFormFieldModule,
-    MatIconModule,
-    MatInputModule,
-    MatProgressSpinnerModule,
-  ],
+    selector: 'app-mod-publish',
+    templateUrl: './mod-publish.component.html',
+    imports: [
+        AsyncPipe,
+        DatePipe,
+        RouterLink,
+        FormsModule,
+        ReactiveFormsModule,
+        MatButtonModule,
+        MatDialogModule,
+        MatFormFieldModule,
+        MatIconModule,
+        MatInputModule,
+        MatProgressSpinnerModule,
+    ]
 })
 export class ModPublishComponent implements OnInit {
   newCollections$ = this.store.select(modFeature.selectNewCollections);

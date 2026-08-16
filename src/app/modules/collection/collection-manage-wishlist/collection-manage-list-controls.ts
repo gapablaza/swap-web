@@ -12,17 +12,16 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 
 @Component({
-  selector: 'app-collection-manage-list-controls',
-  templateUrl: './collection-manage-list-controls.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    MatButtonModule,
-    MatIconModule,
-    MatInputModule,
-    MatSelectModule,
-    MatFormFieldModule,
-  ],
+    selector: 'app-collection-manage-list-controls',
+    templateUrl: './collection-manage-list-controls.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        MatButtonModule,
+        MatIconModule,
+        MatInputModule,
+        MatSelectModule,
+        MatFormFieldModule,
+    ]
 })
 export class CollectionManageListControlsComponent {
   isSaving = input<boolean>(false);

@@ -35,30 +35,27 @@ export interface IFilters {
 }
 
 @Component({
-  selector: 'app-trades',
-  templateUrl: './trades.component.html',
-  standalone: true,
-  imports: [
-    RouterLink,
-    NgClass,
-    FormsModule,
-    AsyncPipe,
-    DecimalPipe,
-
-    MatButtonModule,
-    MatIconModule,
-    MatFormFieldModule,
-    MatOptionModule,
-    MatProgressSpinnerModule,
-    MatSelectModule,
-
-    SlugifyPipe,
-    DaysSinceLoginDirective,
-    TradesItemComponent,
-    PaginationComponent,
-    AdLoaderComponent,
-  ],
-  providers: [TradesResolver, TradesStore],
+    selector: 'app-trades',
+    templateUrl: './trades.component.html',
+    imports: [
+        RouterLink,
+        NgClass,
+        FormsModule,
+        AsyncPipe,
+        DecimalPipe,
+        MatButtonModule,
+        MatIconModule,
+        MatFormFieldModule,
+        MatOptionModule,
+        MatProgressSpinnerModule,
+        MatSelectModule,
+        SlugifyPipe,
+        DaysSinceLoginDirective,
+        TradesItemComponent,
+        PaginationComponent,
+        AdLoaderComponent,
+    ],
+    providers: [TradesResolver, TradesStore]
 })
 export class TradesComponent implements OnInit, OnDestroy {
   authUser$ = this.store.select(authFeature.selectUser);

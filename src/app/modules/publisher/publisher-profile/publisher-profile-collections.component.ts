@@ -7,15 +7,14 @@ import { Collection, Publisher } from 'src/app/core';
 import { CollectionItemComponent } from 'src/app/shared/components/collection-item/collection-item.component';
 
 @Component({
-  selector: 'app-publisher-profile-collections',
-  templateUrl: './publisher-profile-collections.component.html',
-  standalone: true,
-  imports: [
-    RouterLink,
-    MatButtonModule,
-    MatIconModule,
-    CollectionItemComponent,
-  ],
+    selector: 'app-publisher-profile-collections',
+    templateUrl: './publisher-profile-collections.component.html',
+    imports: [
+        RouterLink,
+        MatButtonModule,
+        MatIconModule,
+        CollectionItemComponent,
+    ]
 })
 export class PublisherProfileCollectionsComponent {
   publisher = input.required<Publisher>();

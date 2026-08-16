@@ -18,19 +18,17 @@ import { authFeature } from '../store/auth.state';
 import { authActions } from '../store/auth.actions';
 
 @Component({
-  selector: 'app-signup',
-  templateUrl: './signup.component.html',
-  standalone: true,
-  imports: [
-    RouterLink,
-    FormsModule,
-    AsyncPipe,
-
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
-    GoogleSigninButtonModule,
-  ],
+    selector: 'app-signup',
+    templateUrl: './signup.component.html',
+    imports: [
+        RouterLink,
+        FormsModule,
+        AsyncPipe,
+        MatFormFieldModule,
+        MatInputModule,
+        MatButtonModule,
+        GoogleSigninButtonModule,
+    ]
 })
 export class SignupComponent implements OnInit, OnDestroy {
   isProcessing$ = this.store.select(authFeature.selectIsProcessing);

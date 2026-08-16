@@ -20,18 +20,15 @@ import { authFeature } from '../../auth/store/auth.state';
 import { userActions } from '../store/user.actions';
 
 @Component({
-  selector: 'app-user-collections',
-  templateUrl: './user-collections.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    AsyncPipe,
-
-    MatProgressSpinnerModule,
-
-    UserSummaryComponent,
-    UserCollectionsListComponent,
-  ],
+    selector: 'app-user-collections',
+    templateUrl: './user-collections.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        AsyncPipe,
+        MatProgressSpinnerModule,
+        UserSummaryComponent,
+        UserCollectionsListComponent,
+    ]
 })
 export class UserCollectionsComponent implements OnInit, OnDestroy {
   authUser$ = this.store.select(authFeature.selectUser);

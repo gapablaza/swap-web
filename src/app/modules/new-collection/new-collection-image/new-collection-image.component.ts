@@ -18,16 +18,15 @@ import { NewCollectionService } from 'src/app/core';
 import { UIService } from 'src/app/shared';
 
 @Component({
-  selector: 'app-new-collection-image',
-  templateUrl: './new-collection-image.component.html',
-  standalone: true,
-  imports: [
-    MatButtonModule,
-    MatDialogModule,
-    MatIconModule,
-    MatSliderModule,
-    ImageCropperModule,
-  ],
+    selector: 'app-new-collection-image',
+    templateUrl: './new-collection-image.component.html',
+    imports: [
+        MatButtonModule,
+        MatDialogModule,
+        MatIconModule,
+        MatSliderModule,
+        ImageCropperModule,
+    ]
 })
 export class NewCollectionImageComponent {
   @ViewChild(ImageCropperComponent) cropper!: ImageCropperComponent;

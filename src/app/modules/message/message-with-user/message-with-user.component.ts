@@ -20,22 +20,20 @@ import { messagesFeature } from '../store/message.state';
 import { messagesActions } from '../store/message.actions';
 
 @Component({
-  selector: 'app-message-with-user',
-  templateUrl: './message-with-user.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    DatePipe,
-    FormsModule,
-    NgClass,
-    RouterLink,
-
-    MatButtonModule,
-    MatIconModule,
-    MatMenuModule,
-    MatProgressSpinnerModule,
-  ],
+    selector: 'app-message-with-user',
+    templateUrl: './message-with-user.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        AsyncPipe,
+        DatePipe,
+        FormsModule,
+        NgClass,
+        RouterLink,
+        MatButtonModule,
+        MatIconModule,
+        MatMenuModule,
+        MatProgressSpinnerModule,
+    ]
 })
 export class MessageWithUserComponent implements OnInit, OnDestroy {
   defaultUserImage = DEFAULT_USER_PROFILE_IMG;

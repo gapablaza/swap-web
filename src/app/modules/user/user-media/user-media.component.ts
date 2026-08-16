@@ -17,17 +17,15 @@ import { UserSummaryComponent } from '../user-summary/user-summary.component';
 import { UserMediaGridComponent } from './user-media-grid.component';
 
 @Component({
-  selector: 'app-user-media',
-  templateUrl: './user-media.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    MatProgressSpinnerModule,
-
-    UserSummaryComponent,
-    UserMediaGridComponent,
-  ],
+    selector: 'app-user-media',
+    templateUrl: './user-media.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        AsyncPipe,
+        MatProgressSpinnerModule,
+        UserSummaryComponent,
+        UserMediaGridComponent,
+    ]
 })
 export class UserMediaComponent implements OnInit, OnDestroy {
   user$ = this.store.select(userFeature.selectUser);

@@ -14,11 +14,10 @@ import { Media } from 'src/app/core';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-collection-media-mod',
-  templateUrl: './collection-media-mod.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [RouterLink, MatButtonModule, MatIconModule, DatePipe],
+    selector: 'app-collection-media-mod',
+    templateUrl: './collection-media-mod.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [RouterLink, MatButtonModule, MatIconModule, DatePipe]
 })
 export class CollectionMediaModComponent {
   @Input() imagesForModeration: Media[] = [];

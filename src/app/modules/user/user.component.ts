@@ -6,12 +6,11 @@ import { userActions } from './store/user.actions';
 import { Subscription, map } from 'rxjs';
 
 @Component({
-  selector: 'app-user',
-  templateUrl: './user.component.html',
-  styles: `@import './src/styles/pages/_user.scss';`,
-  encapsulation: ViewEncapsulation.None,
-  standalone: true,
-  imports: [RouterOutlet],
+    selector: 'app-user',
+    templateUrl: './user.component.html',
+    styles: `@import './src/styles/pages/_user.scss';`,
+    encapsulation: ViewEncapsulation.None,
+    imports: [RouterOutlet]
 })
 export class UserComponent implements OnInit, OnDestroy {
   subs: Subscription = new Subscription();

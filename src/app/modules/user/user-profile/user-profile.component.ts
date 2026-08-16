@@ -46,30 +46,27 @@ import { userFeature } from '../store/user.state';
 import { userActions } from '../store/user.actions';
 
 @Component({
-  selector: 'app-user-profile',
-  templateUrl: './user-profile.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    RouterLink,
-    NgClass,
-    DecimalPipe,
-    DatePipe,
-    AsyncPipe,
-
-    MatButtonModule,
-    MatDialogModule,
-    MatExpansionModule,
-    MatIconModule,
-    MatMenuModule,
-    MatProgressSpinnerModule,
-
-    UserVoteComponent,
-    TrustBadgeComponent,
-    DaysSinceLoginDirective,
-    SanitizeHtmlPipe,
-    SlugifyPipe,
-  ],
+    selector: 'app-user-profile',
+    templateUrl: './user-profile.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        RouterLink,
+        NgClass,
+        DecimalPipe,
+        DatePipe,
+        AsyncPipe,
+        MatButtonModule,
+        MatDialogModule,
+        MatExpansionModule,
+        MatIconModule,
+        MatMenuModule,
+        MatProgressSpinnerModule,
+        UserVoteComponent,
+        TrustBadgeComponent,
+        DaysSinceLoginDirective,
+        SanitizeHtmlPipe,
+        SlugifyPipe,
+    ]
 })
 export class UserProfileComponent implements OnInit, OnDestroy {
   @ViewChild('confirmDialog') confirmDialog!: TemplateRef<any>;

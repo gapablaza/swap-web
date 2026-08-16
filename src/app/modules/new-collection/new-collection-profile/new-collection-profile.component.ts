@@ -41,27 +41,24 @@ import { authFeature } from '../../auth/store/auth.state';
 import { NewCollectionCommentsComponent } from '../new-collection-comments/new-collection-comments.component';
 
 @Component({
-  selector: 'app-new-collection-profile',
-  templateUrl: './new-collection-profile.component.html',
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    DatePipe,
-    FormsModule,
-    NgClass,
-    ReactiveFormsModule,
-    RouterLink,
-
-    MatButtonModule,
-    MatDialogModule,
-    MatFormFieldModule,
-    MatIconModule,
-    MatInputModule,
-    MatProgressSpinnerModule,
-
-    LinebreaksPipe,
-    NewCollectionCommentsComponent,
-  ],
+    selector: 'app-new-collection-profile',
+    templateUrl: './new-collection-profile.component.html',
+    imports: [
+        AsyncPipe,
+        DatePipe,
+        FormsModule,
+        NgClass,
+        ReactiveFormsModule,
+        RouterLink,
+        MatButtonModule,
+        MatDialogModule,
+        MatFormFieldModule,
+        MatIconModule,
+        MatInputModule,
+        MatProgressSpinnerModule,
+        LinebreaksPipe,
+        NewCollectionCommentsComponent,
+    ]
 })
 export class NewCollectionProfileComponent implements OnInit, OnDestroy {
   authUser$ = this.store.selectSignal(authFeature.selectUser);

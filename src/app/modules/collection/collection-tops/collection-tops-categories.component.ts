@@ -12,17 +12,16 @@ import { RouterLink } from '@angular/router';
 import { Tops, User } from 'src/app/core';
 
 @Component({
-  selector: 'app-collection-tops-categories',
-  templateUrl: 'collection-tops-categories.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    RouterLink,
-    NgClass,
-    MatIconModule,
-    MatAccordion,
-    MatExpansionModule,
-  ],
+    selector: 'app-collection-tops-categories',
+    templateUrl: 'collection-tops-categories.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        RouterLink,
+        NgClass,
+        MatIconModule,
+        MatAccordion,
+        MatExpansionModule,
+    ]
 })
 export class CollectionTopsCategoriesComponent {
   @Input() authUser!: User;

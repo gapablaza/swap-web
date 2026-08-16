@@ -9,21 +9,19 @@ import { HomeFeedsComponent } from './home-feeds/home-feeds.component';
 import { HomePlaceholderComponent } from './home-placeholder.component';
 
 @Component({
-  selector: 'app-home',
-  templateUrl: './home.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  providers: [HomeStore],
-  imports: [
-    AsyncPipe,
-    NgIf,
-
-    HomeFeedsComponent,
-    HomePlaceholderComponent,
-    ListCollectionsComponent,
-    ListResaltedCollectionsComponent,
-    ListUsersComponent,
-  ],
+    selector: 'app-home',
+    templateUrl: './home.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    providers: [HomeStore],
+    imports: [
+        AsyncPipe,
+        NgIf,
+        HomeFeedsComponent,
+        HomePlaceholderComponent,
+        ListCollectionsComponent,
+        ListResaltedCollectionsComponent,
+        ListUsersComponent,
+    ]
 })
 export class HomeComponent implements OnInit {
   vm$ = this.homeStore.vm$;

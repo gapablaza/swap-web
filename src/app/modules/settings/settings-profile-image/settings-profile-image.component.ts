@@ -16,19 +16,16 @@ import { authFeature } from '../../auth/store/auth.state';
 import { authActions } from '../../auth/store/auth.actions';
 
 @Component({
-  selector: 'app-settings-profile-image',
-  templateUrl: './settings-profile-image.component.html',
-  standalone: true,
-  imports: [
-    AsyncPipe,
-
-    MatButtonModule,
-    MatDialogModule,
-    MatIconModule,
-    MatSliderModule,
-
-    ImageCropperModule,
-  ],
+    selector: 'app-settings-profile-image',
+    templateUrl: './settings-profile-image.component.html',
+    imports: [
+        AsyncPipe,
+        MatButtonModule,
+        MatDialogModule,
+        MatIconModule,
+        MatSliderModule,
+        ImageCropperModule,
+    ]
 })
 export class SettingsProfileImageComponent implements OnInit {
   isProcessing$ = this.store.select(authFeature.selectIsProcessing);

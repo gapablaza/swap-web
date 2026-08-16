@@ -13,15 +13,14 @@ import { CollectionManageItemsListComponent } from './collection-manage-items-li
 import { collectionActions } from '../store/collection.actions';
 
 @Component({
-  selector: 'app-collection-manage-items',
-  templateUrl: './collection-manage-items.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    MatProgressSpinnerModule,
-    AsyncPipe,
-    CollectionManageItemsListComponent,
-  ],
+    selector: 'app-collection-manage-items',
+    templateUrl: './collection-manage-items.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        MatProgressSpinnerModule,
+        AsyncPipe,
+        CollectionManageItemsListComponent,
+    ]
 })
 export class CollectionManageItemsComponent implements OnInit {
   items$ = this.store.select(collectionFeature.selectItems);

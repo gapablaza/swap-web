@@ -40,18 +40,16 @@ export default class Validation {
 }
 
 @Component({
-  selector: 'app-new-password',
-  templateUrl: './new-password.component.html',
-  standalone: true,
-  imports: [
-    FormsModule,
-    RouterLink,
-    AsyncPipe,
-
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
-  ],
+    selector: 'app-new-password',
+    templateUrl: './new-password.component.html',
+    imports: [
+        FormsModule,
+        RouterLink,
+        AsyncPipe,
+        MatFormFieldModule,
+        MatInputModule,
+        MatButtonModule,
+    ]
 })
 export class NewPasswordComponent implements OnInit {
   isProcessing$ = this.store.select(authFeature.selectIsProcessing);

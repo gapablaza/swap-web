@@ -19,22 +19,19 @@ interface sortOption {
 }
 
 @Component({
-  selector: 'app-publisher-all-list',
-  templateUrl: './publisher-all-list.component.html',
-  standalone: true,
-  imports: [
-    FormsModule,
-    NgClass,
-    RouterLink,
-
-    MatButtonModule,
-    MatIconModule,
-    MatInputModule,
-    MatFormFieldModule,
-    MatSelectModule,
-    
-    SlugifyPipe,
-  ],
+    selector: 'app-publisher-all-list',
+    templateUrl: './publisher-all-list.component.html',
+    imports: [
+        FormsModule,
+        NgClass,
+        RouterLink,
+        MatButtonModule,
+        MatIconModule,
+        MatInputModule,
+        MatFormFieldModule,
+        MatSelectModule,
+        SlugifyPipe,
+    ]
 })
 export class PublisherAllListComponent {
   publishers = input.required<Publisher[]>();

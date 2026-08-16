@@ -13,10 +13,9 @@ import { Subscription } from 'rxjs';
 import { SlugifyPipe } from 'src/app/shared';
 
 @Component({
-  selector: 'app-home-feeds',
-  standalone: true,
-  imports: [DatePipe, NgClass, RouterLink, MatIconModule, SlugifyPipe],
-  templateUrl: './home-feeds.component.html',
+    selector: 'app-home-feeds',
+    imports: [DatePipe, NgClass, RouterLink, MatIconModule, SlugifyPipe],
+    templateUrl: './home-feeds.component.html'
 })
 export class HomeFeedsComponent implements OnInit, OnDestroy {
   feeds: any[] = [];

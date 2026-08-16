@@ -32,22 +32,19 @@ import { CollectionProfileFooterComponent } from './collection-profile-footer.co
 import { CollectionProfileTradesComponent } from './collection-profile-trades.component';
 
 @Component({
-  selector: 'app-collection-profile',
-  templateUrl: './collection-profile.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    NgOptimizedImage,
-
-    MatButtonModule,
-    MatIconModule,
-
-    CollectionProfileHeaderComponent,
-    CollectionProfileSectionsComponent,
-    CollectionProfileFooterComponent,
-    CollectionProfileTradesComponent,
-  ],
+    selector: 'app-collection-profile',
+    templateUrl: './collection-profile.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        AsyncPipe,
+        NgOptimizedImage,
+        MatButtonModule,
+        MatIconModule,
+        CollectionProfileHeaderComponent,
+        CollectionProfileSectionsComponent,
+        CollectionProfileFooterComponent,
+        CollectionProfileTradesComponent,
+    ]
 })
 export class CollectionProfileComponent implements OnInit, OnDestroy {
   collection$ = this.store.select(collectionFeature.selectCollection);

@@ -19,19 +19,17 @@ import {
 } from 'src/app/core';
 
 @Component({
-  selector: 'app-new-collection-checklist',
-  templateUrl: './new-collection-checklist.component.html',
-  standalone: true,
-  imports: [
-    DatePipe,
-    RouterLink,
-
-    MatButtonModule,
-    MatDialogModule,
-    MatProgressSpinnerModule,
-    MatSortModule,
-    MatTableModule,
-  ],
+    selector: 'app-new-collection-checklist',
+    templateUrl: './new-collection-checklist.component.html',
+    imports: [
+        DatePipe,
+        RouterLink,
+        MatButtonModule,
+        MatDialogModule,
+        MatProgressSpinnerModule,
+        MatSortModule,
+        MatTableModule,
+    ]
 })
 export class NewCollectionChecklistComponent implements OnInit {
   validTypes: number[] = [];

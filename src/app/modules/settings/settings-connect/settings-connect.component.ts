@@ -13,18 +13,16 @@ import { settingsActions } from '../store/settings.actions';
 import { authActions } from '../../auth/store/auth.actions';
 
 @Component({
-  selector: 'app-settings-connect',
-  templateUrl: './settings-connect.component.html',
-  standalone: true,
-  imports: [
-    AsyncPipe,
-
-    MatButtonModule,
-    MatIconModule,
-    MatListModule,
-    MatProgressSpinnerModule,
-    GoogleSigninButtonModule,
-  ],
+    selector: 'app-settings-connect',
+    templateUrl: './settings-connect.component.html',
+    imports: [
+        AsyncPipe,
+        MatButtonModule,
+        MatIconModule,
+        MatListModule,
+        MatProgressSpinnerModule,
+        GoogleSigninButtonModule,
+    ]
 })
 export class SettingsConnectComponent implements OnInit, OnDestroy {
   authUser$ = this.store.select(authFeature.selectUser);

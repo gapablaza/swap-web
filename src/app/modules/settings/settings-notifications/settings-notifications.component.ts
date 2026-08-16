@@ -20,20 +20,18 @@ import { settingsActions } from '../store/settings.actions';
 import { authActions } from '../../auth/store/auth.actions';
 
 @Component({
-  selector: 'app-settings-notifications',
-  templateUrl: './settings-notifications.component.html',
-  standalone: true,
-  imports: [
-    FormsModule,
-    ReactiveFormsModule,
-    AsyncPipe,
-
-    MatButtonModule,
-    MatCheckboxModule,
-    MatFormFieldModule,
-    MatInputModule,
-    MatProgressSpinnerModule,
-  ],
+    selector: 'app-settings-notifications',
+    templateUrl: './settings-notifications.component.html',
+    imports: [
+        FormsModule,
+        ReactiveFormsModule,
+        AsyncPipe,
+        MatButtonModule,
+        MatCheckboxModule,
+        MatFormFieldModule,
+        MatInputModule,
+        MatProgressSpinnerModule,
+    ]
 })
 export class SettingsNotificationsComponent implements OnInit {
   authUser$ = this.store.select(authFeature.selectUser);

@@ -21,16 +21,15 @@ export interface GroupedItems {
 }
 
 @Component({
-  selector: 'app-collection-manage-list-buttons',
-  templateUrl: './collection-manage-list-buttons.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    MatBadgeModule,
-    MatButtonModule,
-    MatIconModule,
-    CollectionManageListControlsComponent,
-  ],
+    selector: 'app-collection-manage-list-buttons',
+    templateUrl: './collection-manage-list-buttons.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        MatBadgeModule,
+        MatButtonModule,
+        MatIconModule,
+        CollectionManageListControlsComponent,
+    ]
 })
 export class CollectionManageListButtonsComponent {
   @Output() onSave = new EventEmitter<string>();

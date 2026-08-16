@@ -39,24 +39,21 @@ import { settingsActions } from '../store/settings.actions';
 import { authActions } from '../../auth/store/auth.actions';
 
 @Component({
-  selector: 'app-settings-profile',
-  templateUrl: './settings-profile.component.html',
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    FormsModule,
-    ReactiveFormsModule,
-
-    MatButtonModule,
-    MatDialogModule,
-    MatFormFieldModule,
-    MatIconModule,
-    MatInputModule,
-    MatProgressSpinnerModule,
-    MatSlideToggleModule,
-
-    GoogleMapsModule,
-  ],
+    selector: 'app-settings-profile',
+    templateUrl: './settings-profile.component.html',
+    imports: [
+        AsyncPipe,
+        FormsModule,
+        ReactiveFormsModule,
+        MatButtonModule,
+        MatDialogModule,
+        MatFormFieldModule,
+        MatIconModule,
+        MatInputModule,
+        MatProgressSpinnerModule,
+        MatSlideToggleModule,
+        GoogleMapsModule,
+    ]
 })
 export class SettingsProfileComponent implements OnInit, OnDestroy {
   authUser$ = this.store.select(authFeature.selectUser);

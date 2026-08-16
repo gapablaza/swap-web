@@ -13,22 +13,19 @@ import { DaysSinceLoginDirective, SlugifyPipe } from 'src/app/shared';
 import { TrustBadgeComponent } from 'src/app/shared/components/trust-badge/trust-badge.component';
 
 @Component({
-  selector: 'app-trades-item',
-  templateUrl: './trades-item.component.html',
-  standalone: true,
-  imports: [
-    RouterLink,
-    NgClass,
-    AsyncPipe,
-    DecimalPipe,
-
-    MatButtonModule,
-    MatIconModule,
-
-    DaysSinceLoginDirective,
-    TrustBadgeComponent,
-    SlugifyPipe,
-  ],
+    selector: 'app-trades-item',
+    templateUrl: './trades-item.component.html',
+    imports: [
+        RouterLink,
+        NgClass,
+        AsyncPipe,
+        DecimalPipe,
+        MatButtonModule,
+        MatIconModule,
+        DaysSinceLoginDirective,
+        TrustBadgeComponent,
+        SlugifyPipe,
+    ]
 })
 export class TradesItemComponent {
   user = input.required<TradesUser>();

@@ -32,27 +32,24 @@ import { SanitizeHtmlPipe, SlugifyPipe } from 'src/app/shared';
 import { PaginationComponent } from 'src/app/shared/components/pagination/pagination.component';
 
 @Component({
-  selector: 'app-user-collections-list',
-  templateUrl: './user-collections-list.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    NgClass,
-    DecimalPipe,
-    FormsModule,
-    RouterLink,
-
-    MatButtonModule,
-    MatFormFieldModule,
-    MatSelectModule,
-    MatIconModule,
-    MatInputModule,
-    MatSlideToggleModule,
-
-    SanitizeHtmlPipe,
-    SlugifyPipe,
-    PaginationComponent,
-  ],
+    selector: 'app-user-collections-list',
+    templateUrl: './user-collections-list.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NgClass,
+        DecimalPipe,
+        FormsModule,
+        RouterLink,
+        MatButtonModule,
+        MatFormFieldModule,
+        MatSelectModule,
+        MatIconModule,
+        MatInputModule,
+        MatSlideToggleModule,
+        SanitizeHtmlPipe,
+        SlugifyPipe,
+        PaginationComponent,
+    ]
 })
 export class UserCollectionsListComponent {
   @Output() onOpenDetails = new EventEmitter<Collection>();

@@ -20,12 +20,11 @@ import { Store } from '@ngrx/store';
 import { messagesActions } from './store/message.actions';
 
 @Component({
-  selector: 'app-message',
-  templateUrl: './message.component.html',
-  styles: `@import './src/styles/pages/_message.scss';`,
-  encapsulation: ViewEncapsulation.None,
-  standalone: true,
-  imports: [RouterOutlet, MatDialogModule, MatButtonModule],
+    selector: 'app-message',
+    templateUrl: './message.component.html',
+    styles: `@import './src/styles/pages/_message.scss';`,
+    encapsulation: ViewEncapsulation.None,
+    imports: [RouterOutlet, MatDialogModule, MatButtonModule]
 })
 export class MessageComponent implements AfterViewInit, OnDestroy {
   @ViewChild('customRequest') customRequest!: TemplateRef<any>;

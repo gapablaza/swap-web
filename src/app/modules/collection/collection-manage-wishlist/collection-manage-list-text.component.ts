@@ -17,18 +17,17 @@ import { Item } from 'src/app/core';
 import { CollectionManageListControlsComponent } from './collection-manage-list-controls';
 
 @Component({
-  selector: 'app-collection-manage-list-text',
-  templateUrl: './collection-manage-list-text.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    FormsModule,
-    MatFormFieldModule,
-    MatButtonModule,
-    MatIconModule,
-    MatInputModule,
-    CollectionManageListControlsComponent,
-  ],
+    selector: 'app-collection-manage-list-text',
+    templateUrl: './collection-manage-list-text.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        FormsModule,
+        MatFormFieldModule,
+        MatButtonModule,
+        MatIconModule,
+        MatInputModule,
+        CollectionManageListControlsComponent,
+    ]
 })
 export class CollectionManageListTextComponent {
   @Output() onSave = new EventEmitter<string>();

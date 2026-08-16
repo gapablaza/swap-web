@@ -11,19 +11,17 @@ import { settingsFeature } from './store/settings.state';
 import { settingsActions } from './store/settings.actions';
 
 @Component({
-  selector: 'app-settings',
-  templateUrl: './settings.component.html',
-  styles: `@import './src/styles/pages/_settings.scss';`,
-  encapsulation: ViewEncapsulation.None,
-  standalone: true,
-  imports: [
-    RouterLink,
-    RouterLinkActive,
-    RouterOutlet,
-    AsyncPipe,
-
-    MatProgressSpinnerModule,
-  ],
+    selector: 'app-settings',
+    templateUrl: './settings.component.html',
+    styles: `@import './src/styles/pages/_settings.scss';`,
+    encapsulation: ViewEncapsulation.None,
+    imports: [
+        RouterLink,
+        RouterLinkActive,
+        RouterOutlet,
+        AsyncPipe,
+        MatProgressSpinnerModule,
+    ]
 })
 export class SettingsComponent implements OnInit {
   authUser$ = this.store.select(authFeature.selectUser);

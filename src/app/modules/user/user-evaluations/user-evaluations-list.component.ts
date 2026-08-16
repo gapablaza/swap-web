@@ -27,25 +27,22 @@ import { DEFAULT_USER_PROFILE_IMG, Evaluation, User } from 'src/app/core';
 import { PaginationComponent } from 'src/app/shared/components/pagination/pagination.component';
 
 @Component({
-  selector: 'app-user-evaluations-list',
-  templateUrl: './user-evaluations-list.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    NgClass,
-    FormsModule,
-    RouterLink,
-    DatePipe,
-    DecimalPipe,
-
-    MatButtonModule,
-    MatIconModule,
-    MatInputModule,
-    MatFormFieldModule,
-    MatSelectModule,
-
-    PaginationComponent,
-  ],
+    selector: 'app-user-evaluations-list',
+    templateUrl: './user-evaluations-list.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NgClass,
+        FormsModule,
+        RouterLink,
+        DatePipe,
+        DecimalPipe,
+        MatButtonModule,
+        MatIconModule,
+        MatInputModule,
+        MatFormFieldModule,
+        MatSelectModule,
+        PaginationComponent,
+    ]
 })
 export class UserEvaluationsListComponent {
   authUser = input<User>({} as User);

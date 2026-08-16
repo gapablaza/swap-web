@@ -10,10 +10,9 @@ import { authActions } from '../../auth/store/auth.actions';
 import { authFeature } from '../../auth/store/auth.state';
 
 @Component({
-  selector: 'app-footer',
-  templateUrl: './footer.component.html',
-  standalone: true,
-  imports: [AsyncPipe, DecimalPipe, RouterLink, MatIconModule],
+    selector: 'app-footer',
+    templateUrl: './footer.component.html',
+    imports: [AsyncPipe, DecimalPipe, RouterLink, MatIconModule]
 })
 export class FooterComponent implements OnInit {
   version = environment.appVersion;

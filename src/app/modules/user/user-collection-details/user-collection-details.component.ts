@@ -25,22 +25,19 @@ import { userActions } from '../store/user.actions';
 import { offlineActions } from '../../offline/store/offline.actions';
 
 @Component({
-  selector: 'app-user-collection-details',
-  templateUrl: './user-collection-details.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    DatePipe,
-    RouterLink,
-
-    MatButtonModule,
-    MatDialogModule,
-    MatProgressSpinnerModule,
-    
-    SanitizeHtmlPipe,
-    SlugifyPipe,
-  ],
+    selector: 'app-user-collection-details',
+    templateUrl: './user-collection-details.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        AsyncPipe,
+        DatePipe,
+        RouterLink,
+        MatButtonModule,
+        MatDialogModule,
+        MatProgressSpinnerModule,
+        SanitizeHtmlPipe,
+        SlugifyPipe,
+    ]
 })
 export class UserCollectionDetailsComponent implements OnInit {
   user$ = this.store.select(userFeature.selectUser);

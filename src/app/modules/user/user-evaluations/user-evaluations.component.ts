@@ -39,30 +39,27 @@ import { UserEvaluationsPreviousComponent } from './user-evaluations-previous.co
 import { UserEvaluationsListComponent } from './user-evaluations-list.component';
 
 @Component({
-  selector: 'app-user-evaluations',
-  templateUrl: './user-evaluations.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    DatePipe,
-    FormsModule,
-    NgClass,
-    ReactiveFormsModule,
-    RouterLink,
-
-    MatButtonModule,
-    MatDialogModule,
-    MatFormFieldModule,
-    MatIconModule,
-    MatInputModule,
-    MatOptionModule,
-    MatProgressSpinnerModule,
-    MatSelectModule,
-
-    UserSummaryComponent,
-    UserEvaluationsListComponent,
-  ],
+    selector: 'app-user-evaluations',
+    templateUrl: './user-evaluations.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        AsyncPipe,
+        DatePipe,
+        FormsModule,
+        NgClass,
+        ReactiveFormsModule,
+        RouterLink,
+        MatButtonModule,
+        MatDialogModule,
+        MatFormFieldModule,
+        MatIconModule,
+        MatInputModule,
+        MatOptionModule,
+        MatProgressSpinnerModule,
+        MatSelectModule,
+        UserSummaryComponent,
+        UserEvaluationsListComponent,
+    ]
 })
 export class UserEvaluationsComponent implements OnInit, OnDestroy {
   user$ = this.store.select(userFeature.selectUser);

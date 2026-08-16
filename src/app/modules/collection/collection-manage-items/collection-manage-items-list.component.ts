@@ -18,20 +18,18 @@ import { RouterLink } from '@angular/router';
 import { DEFAULT_ITEM_IMG, Item } from 'src/app/core';
 
 @Component({
-  selector: 'app-collection-manage-items-list',
-  templateUrl: './collection-manage-items-list.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    FormsModule,
-    RouterLink,
-
-    MatBadgeModule,
-    MatButtonModule,
-    MatFormFieldModule,
-    MatIconModule,
-    MatInputModule,
-  ],
+    selector: 'app-collection-manage-items-list',
+    templateUrl: './collection-manage-items-list.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        FormsModule,
+        RouterLink,
+        MatBadgeModule,
+        MatButtonModule,
+        MatFormFieldModule,
+        MatIconModule,
+        MatInputModule,
+    ]
 })
 export class CollectionManageItemsListComponent {
   items = input<Item[]>([]);

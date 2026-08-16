@@ -9,16 +9,15 @@ import { CollectionManageListButtonsComponent } from '../collection-manage-wishl
 import { CollectionManageListTextComponent } from '../collection-manage-wishlist/collection-manage-list-text.component';
 
 @Component({
-  selector: 'app-collection-manage-tradelist',
-  templateUrl: './collection-manage-tradelist.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    MatProgressSpinnerModule,
-    AsyncPipe,
-    CollectionManageListButtonsComponent,
-    CollectionManageListTextComponent,
-  ],
+    selector: 'app-collection-manage-tradelist',
+    templateUrl: './collection-manage-tradelist.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        MatProgressSpinnerModule,
+        AsyncPipe,
+        CollectionManageListButtonsComponent,
+        CollectionManageListTextComponent,
+    ]
 })
 export class CollectionManageTradelistComponent implements OnInit {
   items$ = this.store.select(collectionFeature.selectItems);

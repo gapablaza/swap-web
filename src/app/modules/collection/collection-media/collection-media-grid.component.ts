@@ -32,27 +32,24 @@ import { PaginationComponent } from 'src/app/shared/components/pagination/pagina
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-collection-media-grid',
-  templateUrl: './collection-media-grid.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    NgClass,
-    RouterLink,
-    FormsModule,
-    DatePipe,
-    DecimalPipe,
-
-    MatButtonModule,
-    MatFormFieldModule,
-    MatIconModule,
-    MatInputModule,
-    MatOptionModule,
-    MatSelectModule,
-    LightboxModule,
-
-    PaginationComponent,
-  ],
+    selector: 'app-collection-media-grid',
+    templateUrl: './collection-media-grid.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NgClass,
+        RouterLink,
+        FormsModule,
+        DatePipe,
+        DecimalPipe,
+        MatButtonModule,
+        MatFormFieldModule,
+        MatIconModule,
+        MatInputModule,
+        MatOptionModule,
+        MatSelectModule,
+        LightboxModule,
+        PaginationComponent,
+    ]
 })
 export class CollectionMediaGridComponent {
   @Output() onToggleLike = new EventEmitter<Media>();

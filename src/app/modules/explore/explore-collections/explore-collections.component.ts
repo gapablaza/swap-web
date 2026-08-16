@@ -24,27 +24,24 @@ import { ExploreCollectionsStore } from './explore-collections.store';
 import { AdLoaderComponent } from 'src/app/shared/components/ad-loader/ad-loader.component';
 
 @Component({
-  selector: 'app-explore-collections',
-  templateUrl: './explore-collections.component.html',
-  standalone: true,
-  providers: [ExploreCollectionsStore],
-  imports: [
-    FormsModule,
-    NgClass,
-    AsyncPipe,
-    DecimalPipe,
-
-    MatButtonModule,
-    MatFormFieldModule,
-    MatIconModule,
-    MatOptionModule,
-    MatProgressSpinnerModule,
-    MatSelectModule,
-
-    AdLoaderComponent,
-    CollectionItemComponent,
-    PaginationComponent,
-  ],
+    selector: 'app-explore-collections',
+    templateUrl: './explore-collections.component.html',
+    providers: [ExploreCollectionsStore],
+    imports: [
+        FormsModule,
+        NgClass,
+        AsyncPipe,
+        DecimalPipe,
+        MatButtonModule,
+        MatFormFieldModule,
+        MatIconModule,
+        MatOptionModule,
+        MatProgressSpinnerModule,
+        MatSelectModule,
+        AdLoaderComponent,
+        CollectionItemComponent,
+        PaginationComponent,
+    ]
 })
 export class ExploreCollectionsComponent implements OnInit, OnDestroy {
   vm$ = this.exploreStore.vm$;

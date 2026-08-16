@@ -12,23 +12,20 @@ import { DaysSinceLoginDirective, SanitizeHtmlPipe } from 'src/app/shared';
 import { TrustBadgeComponent } from 'src/app/shared/components/trust-badge/trust-badge.component';
 
 @Component({
-  selector: 'app-item-users-list',
-  templateUrl: './item-users-list.component.html',
-  standalone: true,
-  imports: [
-    FormsModule,
-    NgClass,
-    RouterLink,
-
-    MatButtonModule,
-    MatIconModule,
-    MatInputModule,
-    MatFormFieldModule,
-
-    SanitizeHtmlPipe,
-    DaysSinceLoginDirective,
-    TrustBadgeComponent,
-  ],
+    selector: 'app-item-users-list',
+    templateUrl: './item-users-list.component.html',
+    imports: [
+        FormsModule,
+        NgClass,
+        RouterLink,
+        MatButtonModule,
+        MatIconModule,
+        MatInputModule,
+        MatFormFieldModule,
+        SanitizeHtmlPipe,
+        DaysSinceLoginDirective,
+        TrustBadgeComponent,
+    ]
 })
 export class ItemUsersListComponent {
   users = input.required<User[]>();

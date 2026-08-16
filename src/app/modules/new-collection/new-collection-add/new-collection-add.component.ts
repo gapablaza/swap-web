@@ -29,23 +29,21 @@ import { newCollectionFeature } from '../store/new-collection.state';
 import { newCollectionActions } from '../store/new-collection.actions';
 
 @Component({
-  selector: 'app-new-collection-add',
-  templateUrl: './new-collection-add.component.html',
-  standalone: true,
-  imports: [
-    RouterLink,
-    FormsModule,
-    ReactiveFormsModule,
-
-    MatButtonModule,
-    MatDialogModule,
-    MatFormFieldModule,
-    MatIconModule,
-    MatInputModule,
-    MatOptionModule,
-    MatProgressSpinnerModule,
-    MatSelectModule,
-  ],
+    selector: 'app-new-collection-add',
+    templateUrl: './new-collection-add.component.html',
+    imports: [
+        RouterLink,
+        FormsModule,
+        ReactiveFormsModule,
+        MatButtonModule,
+        MatDialogModule,
+        MatFormFieldModule,
+        MatIconModule,
+        MatInputModule,
+        MatOptionModule,
+        MatProgressSpinnerModule,
+        MatSelectModule,
+    ]
 })
 export class NewCollectionAddComponent implements OnInit, OnDestroy {
   authUser = this.store.selectSignal(authFeature.selectUser);

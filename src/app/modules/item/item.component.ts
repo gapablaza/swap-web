@@ -10,19 +10,16 @@ import { itemFeature } from './store/item.state';
 import { ItemUsersListComponent } from './item-users-list.component';
 
 @Component({
-  selector: 'app-item',
-  templateUrl: './item.component.html',
-  standalone: true,
-  imports: [
-    RouterLink,
-    AsyncPipe,
-
-    MatProgressSpinnerModule,
-    MatTabsModule,
-
-    SlugifyPipe,
-    ItemUsersListComponent,
-  ],
+    selector: 'app-item',
+    templateUrl: './item.component.html',
+    imports: [
+        RouterLink,
+        AsyncPipe,
+        MatProgressSpinnerModule,
+        MatTabsModule,
+        SlugifyPipe,
+        ItemUsersListComponent,
+    ]
 })
 export class ItemComponent {
   isLoaded$ = this.store.select(itemFeature.selectIsLoaded);

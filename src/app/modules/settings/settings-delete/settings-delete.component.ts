@@ -12,17 +12,15 @@ import { settingsActions } from '../store/settings.actions';
 import { authActions } from '../../auth/store/auth.actions';
 
 @Component({
-  selector: 'app-settings-delete',
-  templateUrl: './settings-delete.component.html',
-  standalone: true,
-  imports: [
-    RouterLink,
-    AsyncPipe,
-
-    MatProgressSpinnerModule,
-    MatButtonModule,
-    MatDialogModule,
-  ],
+    selector: 'app-settings-delete',
+    templateUrl: './settings-delete.component.html',
+    imports: [
+        RouterLink,
+        AsyncPipe,
+        MatProgressSpinnerModule,
+        MatButtonModule,
+        MatDialogModule,
+    ]
 })
 export class SettingsDeleteComponent implements OnInit {
   authUser$ = this.store.select(authFeature.selectUser);

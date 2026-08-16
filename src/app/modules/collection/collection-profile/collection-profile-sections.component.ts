@@ -11,11 +11,10 @@ import {
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-collection-profile-sections',
-  templateUrl: 'collection-profile-sections.component.html',
-  standalone: true,
-  imports: [RouterLink, MatIconModule],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-collection-profile-sections',
+    templateUrl: 'collection-profile-sections.component.html',
+    imports: [RouterLink, MatIconModule],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CollectionProfileSectionsComponent {
   @Input() collection!: Collection;

@@ -10,17 +10,15 @@ import {
 import { DEFAULT_USER_PROFILE_IMG, Evaluation } from 'src/app/core';
 
 @Component({
-  selector: 'app-user-evaluations-previous',
-  templateUrl: './user-evaluations-previous.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    NgClass,
-    DatePipe,
-
-    MatDialogModule,
-    MatButtonModule,
-  ],
+    selector: 'app-user-evaluations-previous',
+    templateUrl: './user-evaluations-previous.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NgClass,
+        DatePipe,
+        MatDialogModule,
+        MatButtonModule,
+    ]
 })
 export class UserEvaluationsPreviousComponent {
   evaluations: Evaluation[] = [];

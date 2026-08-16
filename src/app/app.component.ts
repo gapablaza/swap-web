@@ -34,21 +34,18 @@ import { authFeature } from './modules/auth/store/auth.state';
 declare const gtag: Function;
 
 @Component({
-  selector: 'app-root',
-  templateUrl: './app.component.html',
-  standalone: true,
-  imports: [
-    RouterOutlet,
-    AsyncPipe,
-
-    MatSidenavModule,
-    NgProgressbar,
-    NgProgressHttp,
-
-    HeaderComponent,
-    SidenavListComponent,
-    FooterComponent,
-  ],
+    selector: 'app-root',
+    templateUrl: './app.component.html',
+    imports: [
+        RouterOutlet,
+        AsyncPipe,
+        MatSidenavModule,
+        NgProgressbar,
+        NgProgressHttp,
+        HeaderComponent,
+        SidenavListComponent,
+        FooterComponent,
+    ]
 })
 export class AppComponent implements OnInit {
   @ViewChild('sidenav') sidenav!: MatSidenav;

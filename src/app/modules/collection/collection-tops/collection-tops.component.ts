@@ -22,16 +22,15 @@ import { collectionActions } from '../store/collection.actions';
 import { CollectionSummaryComponent } from '../collection-summary/collection-summary.component';
 
 @Component({
-  selector: 'app-collection-tops',
-  templateUrl: './collection-tops.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    MatProgressSpinnerModule,
-    AsyncPipe,
-    CollectionSummaryComponent,
-    CollectionTopsCategoriesComponent,
-  ],
+    selector: 'app-collection-tops',
+    templateUrl: './collection-tops.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        MatProgressSpinnerModule,
+        AsyncPipe,
+        CollectionSummaryComponent,
+        CollectionTopsCategoriesComponent,
+    ]
 })
 export class CollectionTopsComponent implements OnInit, OnDestroy {
   @ViewChild(MatAccordion) accordion!: MatAccordion;

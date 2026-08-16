@@ -6,12 +6,11 @@ import { Subscription, map } from 'rxjs';
 import { collectionActions } from './store/collection.actions';
 
 @Component({
-  selector: 'app-collection',
-  templateUrl: './collection.component.html',
-  styles: `@import './src/styles/pages/_collection.scss';`,
-  encapsulation: ViewEncapsulation.None,
-  standalone: true,
-  imports: [RouterOutlet],
+    selector: 'app-collection',
+    templateUrl: './collection.component.html',
+    styles: `@import './src/styles/pages/_collection.scss';`,
+    encapsulation: ViewEncapsulation.None,
+    imports: [RouterOutlet]
 })
 export class CollectionComponent implements OnInit, OnDestroy {
   subs: Subscription = new Subscription();

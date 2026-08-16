@@ -19,25 +19,22 @@ import { DEFAULT_USER_PROFILE_IMG } from 'src/app/core';
 import { newCollectionActions } from '../store/new-collection.actions';
 
 @Component({
-  selector: 'app-new-collection-comments',
-  templateUrl: './new-collection-comments.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    DatePipe,
-    FormsModule,
-    NgClass,
-    ReactiveFormsModule,
-    RouterLink,
-
-    MatButtonModule,
-    MatInputModule,
-    MatFormFieldModule,
-    MatProgressSpinnerModule,
-
-    LinebreaksPipe,
-  ],
+    selector: 'app-new-collection-comments',
+    templateUrl: './new-collection-comments.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        AsyncPipe,
+        DatePipe,
+        FormsModule,
+        NgClass,
+        ReactiveFormsModule,
+        RouterLink,
+        MatButtonModule,
+        MatInputModule,
+        MatFormFieldModule,
+        MatProgressSpinnerModule,
+        LinebreaksPipe,
+    ]
 })
 export class NewCollectionCommentsComponent implements OnInit {
   comments$ = this.store.select(

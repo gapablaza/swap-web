@@ -20,17 +20,16 @@ import { CollectionMediaGridComponent } from './collection-media-grid.component'
 import { CollectionMediaModComponent } from './collection-media-mod.component';
 
 @Component({
-  selector: 'app-collection-media',
-  templateUrl: './collection-media.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    MatProgressSpinnerModule,
-    AsyncPipe,
-    CollectionSummaryComponent,
-    CollectionMediaGridComponent,
-    CollectionMediaModComponent,
-  ],
+    selector: 'app-collection-media',
+    templateUrl: './collection-media.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        MatProgressSpinnerModule,
+        AsyncPipe,
+        CollectionSummaryComponent,
+        CollectionMediaGridComponent,
+        CollectionMediaModComponent,
+    ]
 })
 export class CollectionMediaComponent implements OnInit, OnDestroy {
   images = this.store.selectSignal(collectionFeature.selectImages);

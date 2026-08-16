@@ -14,11 +14,10 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
-  selector: 'app-user-vote',
-  standalone: true,
-  imports: [MatButtonToggleModule, MatIconModule, MatTooltipModule],
-  styles: [
-    `
+    selector: 'app-user-vote',
+    imports: [MatButtonToggleModule, MatIconModule, MatTooltipModule],
+    styles: [
+        `
       .vote-toggle-group {
         display: flex;
         gap: 4px;
@@ -40,8 +39,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
         border-color: #f44336;
       }
     `,
-  ],
-  template: `
+    ],
+    template: `
     <mat-button-toggle-group
       #group="matButtonToggleGroup"
       multiple
@@ -61,7 +60,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
         <mat-icon>{{ selectedValues().includes('-1') ? 'thumb_down' : 'thumb_down_off_alt' }}</mat-icon>
       </mat-button-toggle>
     </mat-button-toggle-group>
-  `,
+  `
 })
 export class UserVoteComponent {
   voteStatus = input<number | null | undefined>(0);

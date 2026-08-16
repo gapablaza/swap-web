@@ -15,7 +15,6 @@ import { NgIf } from '@angular/common';
 @Component({
     selector: 'app-collection-media-upload',
     templateUrl: './collection-media-upload.component.html',
-    standalone: true,
     imports: [
         MatDialogModule,
         NgIf,
@@ -26,7 +25,7 @@ import { NgIf } from '@angular/common';
         ImageCropperModule,
         MatIconModule,
         MatSliderModule,
-    ],
+    ]
 })
 export class CollectionMediaUploadComponent implements OnInit {
   @ViewChild(ImageCropperComponent) cropper!: ImageCropperComponent;

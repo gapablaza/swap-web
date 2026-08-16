@@ -13,24 +13,21 @@ import { SlugifyPipe } from '../../../shared/pipes/slugify.pipe';
 import { PaginationComponent } from 'src/app/shared/components/pagination/pagination.component';
 
 @Component({
-  selector: 'app-search-collection',
-  templateUrl: './search-collection.component.html',
-  standalone: true,
-  imports: [
-    NgClass,
-    RouterLink,
-    FormsModule,
-    DecimalPipe,
-
-    MatButtonModule,
-    MatFormFieldModule,
-    MatIconModule,
-    MatSelectModule,
-    MatOptionModule,
-
-    SlugifyPipe,
-    PaginationComponent,
-  ],
+    selector: 'app-search-collection',
+    templateUrl: './search-collection.component.html',
+    imports: [
+        NgClass,
+        RouterLink,
+        FormsModule,
+        DecimalPipe,
+        MatButtonModule,
+        MatFormFieldModule,
+        MatIconModule,
+        MatSelectModule,
+        MatOptionModule,
+        SlugifyPipe,
+        PaginationComponent,
+    ]
 })
 export class SearchCollectionComponent implements OnInit {
   collections = input.required<Collection[]>();

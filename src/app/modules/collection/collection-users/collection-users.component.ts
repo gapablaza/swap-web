@@ -19,17 +19,16 @@ import { collectionFeature } from '../store/collection.state';
 import { collectionActions } from '../store/collection.actions';
 
 @Component({
-  selector: 'app-collection-users',
-  templateUrl: './collection-users.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    MatProgressSpinnerModule,
-    AsyncPipe,
-    SlugifyPipe,
-    CollectionSummaryComponent,
-    CollectionUsersListComponent,
-  ],
+    selector: 'app-collection-users',
+    templateUrl: './collection-users.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        MatProgressSpinnerModule,
+        AsyncPipe,
+        SlugifyPipe,
+        CollectionSummaryComponent,
+        CollectionUsersListComponent,
+    ]
 })
 export class CollectionUsersComponent implements OnInit, OnDestroy {
   collection$ = this.store.select(collectionFeature.selectCollection);

@@ -18,19 +18,17 @@ import { RouterLink } from '@angular/router';
 import { Collection } from 'src/app/core';
 
 @Component({
-  selector: 'app-collection-profile-header',
-  templateUrl: 'collection-profile-header.component.html',
-  standalone: true,
-  imports: [
-    NgOptimizedImage,
-    RouterLink,
-
-    MatButtonModule,
-    MatDialogModule,
-    MatIconModule,
-    MatMenuModule,
-  ],
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-collection-profile-header',
+    templateUrl: 'collection-profile-header.component.html',
+    imports: [
+        NgOptimizedImage,
+        RouterLink,
+        MatButtonModule,
+        MatDialogModule,
+        MatIconModule,
+        MatMenuModule,
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class CollectionProfileHeaderComponent {
   @Input() collection!: Collection;

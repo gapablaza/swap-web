@@ -12,21 +12,18 @@ import { modFeature } from '../store/mod.state';
 import { modActions } from '../store/mod.actions';
 
 @Component({
-  selector: 'app-mod-media',
-  templateUrl: './mod-media.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    RouterLink,
-    DatePipe,
-
-    MatButtonModule,
-    MatIconModule,
-    MatProgressSpinnerModule,
-
-    SlugifyPipe,
-  ],
+    selector: 'app-mod-media',
+    templateUrl: './mod-media.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        AsyncPipe,
+        RouterLink,
+        DatePipe,
+        MatButtonModule,
+        MatIconModule,
+        MatProgressSpinnerModule,
+        SlugifyPipe,
+    ]
 })
 export class ModMediaComponent implements OnInit {
   medias$ = this.store.select(modFeature.selectMedias);

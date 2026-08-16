@@ -17,18 +17,16 @@ import { authFeature } from '../store/auth.state';
 import { authActions } from '../store/auth.actions';
 
 @Component({
-  selector: 'app-reset-password',
-  templateUrl: './reset-password.component.html',
-  standalone: true,
-  imports: [
-    FormsModule,
-    RouterLink,
-    AsyncPipe,
-
-    MatFormFieldModule,
-    MatInputModule,
-    MatButtonModule,
-  ],
+    selector: 'app-reset-password',
+    templateUrl: './reset-password.component.html',
+    imports: [
+        FormsModule,
+        RouterLink,
+        AsyncPipe,
+        MatFormFieldModule,
+        MatInputModule,
+        MatButtonModule,
+    ]
 })
 export class ResetPasswordComponent {
   isProcessing$ = this.store.select(authFeature.selectIsProcessing);

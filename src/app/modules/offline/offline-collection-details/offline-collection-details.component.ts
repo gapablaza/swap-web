@@ -21,18 +21,15 @@ import {
     selector: 'app-offline-collection-details',
     templateUrl: './offline-collection-details.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
-    standalone: true,
     imports: [
-      DatePipe,
-      RouterLink,
-  
-      MatButtonModule,
-      MatDialogModule,
-      
-      SanitizeHtmlPipe,
-      SlugifyPipe,
-    ],
-  })
+        DatePipe,
+        RouterLink,
+        MatButtonModule,
+        MatDialogModule,
+        SanitizeHtmlPipe,
+        SlugifyPipe,
+    ]
+})
   export class OfflineCollectionDetailsComponent {
     collection$ = signal<Collection>({} as Collection);
     userWishing: Item[] = [];

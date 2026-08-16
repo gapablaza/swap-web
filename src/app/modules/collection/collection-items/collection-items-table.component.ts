@@ -18,21 +18,20 @@ import { Item } from 'src/app/core';
 import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-  selector: 'app-collection-items-table',
-  templateUrl: 'collection-items-table.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    NgClass,
-    RouterLink,
-    FormsModule,
-    MatButtonModule,
-    MatIconModule,
-    MatInputModule,
-    MatFormFieldModule,
-    MatTableModule,
-    MatSortModule,
-  ],
+    selector: 'app-collection-items-table',
+    templateUrl: 'collection-items-table.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NgClass,
+        RouterLink,
+        FormsModule,
+        MatButtonModule,
+        MatIconModule,
+        MatInputModule,
+        MatFormFieldModule,
+        MatTableModule,
+        MatSortModule,
+    ]
 })
 export class CollectionItemsTableComponent implements OnInit {
   @Input() items: Item[] = [];

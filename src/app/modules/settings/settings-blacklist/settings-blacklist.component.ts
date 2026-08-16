@@ -11,18 +11,16 @@ import { settingsActions } from '../store/settings.actions';
 import { settingsFeature } from '../store/settings.state';
 
 @Component({
-  selector: 'app-settings-blacklist',
-  templateUrl: './settings-blacklist.component.html',
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    RouterLink,
-
-    MatButtonModule,
-    MatIconModule,
-    MatListModule,
-    MatProgressSpinnerModule,
-  ],
+    selector: 'app-settings-blacklist',
+    templateUrl: './settings-blacklist.component.html',
+    imports: [
+        AsyncPipe,
+        RouterLink,
+        MatButtonModule,
+        MatIconModule,
+        MatListModule,
+        MatProgressSpinnerModule,
+    ]
 })
 export class SettingsBlacklistComponent implements OnInit {
   blacklist$ = this.store.select(settingsFeature.selectBlacklist);

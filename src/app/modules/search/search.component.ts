@@ -15,21 +15,18 @@ import { SearchStore } from './search.store';
 import { AdLoaderComponent } from 'src/app/shared/components/ad-loader/ad-loader.component';
 
 @Component({
-  selector: 'app-search',
-  templateUrl: './search.component.html',
-  standalone: true,
-  providers: [SearchStore],
-  imports: [
-    FormsModule,
-    AsyncPipe,
-
-    MatProgressSpinnerModule,
-    MatTabsModule,
-
-    AdLoaderComponent,
-    SearchUserComponent,
-    SearchCollectionComponent,
-  ],
+    selector: 'app-search',
+    templateUrl: './search.component.html',
+    providers: [SearchStore],
+    imports: [
+        FormsModule,
+        AsyncPipe,
+        MatProgressSpinnerModule,
+        MatTabsModule,
+        AdLoaderComponent,
+        SearchUserComponent,
+        SearchCollectionComponent,
+    ]
 })
 export class SearchComponent implements OnInit, OnDestroy {
   vm$ = this.searchStore.vm$; // signal

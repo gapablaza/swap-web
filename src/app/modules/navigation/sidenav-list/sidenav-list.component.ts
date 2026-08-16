@@ -9,11 +9,10 @@ import { authFeature } from '../../auth/store/auth.state';
 import { authActions } from '../../auth/store/auth.actions';
 
 @Component({
-  selector: 'app-sidenav-list',
-  templateUrl: './sidenav-list.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [AsyncPipe, RouterLink, MatIconModule],
+    selector: 'app-sidenav-list',
+    templateUrl: './sidenav-list.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [AsyncPipe, RouterLink, MatIconModule]
 })
 export class SidenavListComponent {
   defaultUserImage = DEFAULT_USER_PROFILE_IMG;

@@ -23,22 +23,21 @@ import { ReportService, ReportType } from 'src/app/core';
 import { UIService } from '../../ui.service';
 
 @Component({
-  selector: 'app-report',
-  templateUrl: './report.component.html',
-  standalone: true,
-  imports: [
-    MatDialogModule,
-    NgIf,
-    MatProgressSpinnerModule,
-    NgFor,
-    MatButtonModule,
-    MatIconModule,
-    MatFormFieldModule,
-    MatSelectModule,
-    MatInputModule,
-    FormsModule,
-    ReactiveFormsModule,
-  ],
+    selector: 'app-report',
+    templateUrl: './report.component.html',
+    imports: [
+        MatDialogModule,
+        NgIf,
+        MatProgressSpinnerModule,
+        NgFor,
+        MatButtonModule,
+        MatIconModule,
+        MatFormFieldModule,
+        MatSelectModule,
+        MatInputModule,
+        FormsModule,
+        ReactiveFormsModule,
+    ]
 })
 export class ReportComponent implements OnInit {
   title = 'Reportar';

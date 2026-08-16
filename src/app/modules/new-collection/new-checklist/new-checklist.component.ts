@@ -24,20 +24,17 @@ export interface CheckItem {
 }
 
 @Component({
-  selector: 'app-new-checklist',
-  templateUrl: './new-checklist.component.html',
-  standalone: true,
-  imports: [
-    RouterLink,
-
-    MatButtonModule,
-    MatIconModule,
-    MatProgressSpinnerModule,
-    MatSortModule,
-    MatTableModule,
-
-    LinebreaksPipe,
-  ],
+    selector: 'app-new-checklist',
+    templateUrl: './new-checklist.component.html',
+    imports: [
+        RouterLink,
+        MatButtonModule,
+        MatIconModule,
+        MatProgressSpinnerModule,
+        MatSortModule,
+        MatTableModule,
+        LinebreaksPipe,
+    ]
 })
 export class NewChecklistComponent implements OnInit {
   authUser = this.store.selectSignal(authFeature.selectUser);

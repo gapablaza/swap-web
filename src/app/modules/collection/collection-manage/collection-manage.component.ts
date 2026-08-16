@@ -27,23 +27,20 @@ import { CollectionSummaryComponent } from '../collection-summary/collection-sum
 import { CollectionManageFormComponent } from './collection-manage-form.component';
 
 @Component({
-  selector: 'app-collection-manage',
-  templateUrl: './collection-manage.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    RouterLink,
-    RouterOutlet,
-    AsyncPipe,
-
-    MatButtonModule,
-    MatIconModule,
-    MatProgressSpinnerModule,
-    MatTabsModule,
-
-    CollectionSummaryComponent,
-    CollectionManageFormComponent,
-  ],
+    selector: 'app-collection-manage',
+    templateUrl: './collection-manage.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        RouterLink,
+        RouterOutlet,
+        AsyncPipe,
+        MatButtonModule,
+        MatIconModule,
+        MatProgressSpinnerModule,
+        MatTabsModule,
+        CollectionSummaryComponent,
+        CollectionManageFormComponent,
+    ]
 })
 export class CollectionManageComponent implements OnInit, OnDestroy {
   collection$ = this.store.select(collectionFeature.selectCollection);

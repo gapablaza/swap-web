@@ -9,8 +9,8 @@ import { AdsModule } from '../../ads.module';
 import { authFeature } from 'src/app/modules/auth/store/auth.state';
 
 @Component({
-  selector: 'app-ad-loader',
-  template: `
+    selector: 'app-ad-loader',
+    template: `
     @if (shouldShowAd()) {
     <ng-container>
       <ng-adsense
@@ -24,9 +24,8 @@ import { authFeature } from 'src/app/modules/auth/store/auth.state';
     </ng-container>
     }
   `,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [AsyncPipe, AdsModule],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [AsyncPipe, AdsModule]
 })
 export class AdLoaderComponent {
   adSlot = input.required<number>();

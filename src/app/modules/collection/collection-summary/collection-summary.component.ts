@@ -8,18 +8,15 @@ import { UIService } from 'src/app/shared';
 import { AdLoaderComponent } from 'src/app/shared/components/ad-loader/ad-loader.component';
 
 @Component({
-  selector: 'app-collection-summary',
-  templateUrl: './collection-summary.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    RouterLink,
-
-    MatButtonModule,
-    MatIconModule,
-    
-    AdLoaderComponent,
-  ],
+    selector: 'app-collection-summary',
+    templateUrl: './collection-summary.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        RouterLink,
+        MatButtonModule,
+        MatIconModule,
+        AdLoaderComponent,
+    ]
 })
 export class CollectionSummaryComponent {
   @Input() collection!: Collection;

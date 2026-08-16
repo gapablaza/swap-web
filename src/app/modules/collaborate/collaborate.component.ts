@@ -6,10 +6,9 @@ import { Store } from '@ngrx/store';
 import { authFeature } from '../auth/store/auth.state';
 
 @Component({
-  selector: 'app-collaborate',
-  templateUrl: './collaborate.component.html',
-  standalone: true,
-  imports: [MatProgressSpinnerModule, AsyncPipe],
+    selector: 'app-collaborate',
+    templateUrl: './collaborate.component.html',
+    imports: [MatProgressSpinnerModule, AsyncPipe]
 })
 export class CollaborateComponent {
   authUser$ = this.store.select(authFeature.selectUser);

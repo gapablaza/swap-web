@@ -27,27 +27,24 @@ import { messagesActions } from '../store/message.actions';
 import { AdLoaderComponent } from 'src/app/shared/components/ad-loader/ad-loader.component';
 
 @Component({
-  selector: 'app-message-list',
-  templateUrl: './message-list.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    NgClass,
-    RouterLink,
-    FormsModule,
-    DatePipe,
-    AsyncPipe,
-
-    MatButtonModule,
-    MatFormFieldModule,
-    MatIconModule,
-    MatInputModule,
-    MatOptionModule,
-    MatProgressSpinnerModule,
-    MatSelectModule,
-
-    AdLoaderComponent,
-  ],
+    selector: 'app-message-list',
+    templateUrl: './message-list.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NgClass,
+        RouterLink,
+        FormsModule,
+        DatePipe,
+        AsyncPipe,
+        MatButtonModule,
+        MatFormFieldModule,
+        MatIconModule,
+        MatInputModule,
+        MatOptionModule,
+        MatProgressSpinnerModule,
+        MatSelectModule,
+        AdLoaderComponent,
+    ]
 })
 export class MessageListComponent implements OnInit, OnDestroy {
   defaultUserImage = DEFAULT_USER_PROFILE_IMG;

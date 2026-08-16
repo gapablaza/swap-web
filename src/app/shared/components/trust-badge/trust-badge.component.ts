@@ -8,16 +8,15 @@ import { TRUST_CATEGORY_METADATA } from "src/app/core";
 import { TrustScoreService } from "src/app/core/services/trust-score.service";
 
 @Component({
-  selector: 'app-trust-badge',
-  templateUrl: './trust-badge.component.html',
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  standalone: true,
-  imports: [
-    NgClass,
-    MatButtonModule,
-    MatDialogModule,
-    MatIconModule
-  ],
+    selector: 'app-trust-badge',
+    templateUrl: './trust-badge.component.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    imports: [
+        NgClass,
+        MatButtonModule,
+        MatDialogModule,
+        MatIconModule
+    ]
 })
 export class TrustBadgeComponent {
   readonly trustScore = input<number | null | undefined>(null);

@@ -8,10 +8,9 @@ import { publisherActions } from '../store/publisher.actions';
 import { PublisherAllListComponent } from './publisher-all-list.component';
 
 @Component({
-  selector: 'app-publisher-all',
-  templateUrl: './publisher-all.component.html',
-  standalone: true,
-  imports: [MatProgressSpinnerModule, AsyncPipe, PublisherAllListComponent],
+    selector: 'app-publisher-all',
+    templateUrl: './publisher-all.component.html',
+    imports: [MatProgressSpinnerModule, AsyncPipe, PublisherAllListComponent]
 })
 export class PublisherAllComponent implements OnInit {
   publishers$ = this.store.select(publisherFeature.selectPublishers);

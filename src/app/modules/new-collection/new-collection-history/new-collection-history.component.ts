@@ -25,20 +25,18 @@ export interface CustomHistory extends History {
 }
 
 @Component({
-  selector: 'app-new-collection-history',
-  templateUrl: './new-collection-history.component.html',
-  standalone: true,
-  imports: [
-    AsyncPipe,
-    DatePipe,
-    RouterLink,
-
-    MatButtonModule,
-    MatDialogModule,
-    MatProgressSpinnerModule,
-    MatSortModule,
-    MatTableModule,
-  ],
+    selector: 'app-new-collection-history',
+    templateUrl: './new-collection-history.component.html',
+    imports: [
+        AsyncPipe,
+        DatePipe,
+        RouterLink,
+        MatButtonModule,
+        MatDialogModule,
+        MatProgressSpinnerModule,
+        MatSortModule,
+        MatTableModule,
+    ]
 })
 export class NewCollectionHistoryComponent implements OnInit, OnDestroy {
   history$ = this.store.select(newCollectionFeature.selectNewCollectionHistory);
