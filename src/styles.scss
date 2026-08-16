@@ -24,7 +24,8 @@
 
 
 // always include only once per project
-@include mat.core();
+@include mat.elevation-classes();
+@include mat.app-background();
 
 // Typography config based on the default, but using "Comic Sans" as the
 // default font family for all levels.
@@ -51,7 +52,8 @@ $my-theme: mat.m2-define-light-theme((
 // specify theme class eg: <body class="swap-theme"> ... </body>
 .swap-theme {
   // Emit theme-dependent styles for common features used across multiple components.
-  @include mat.core-theme($my-theme);
+  @include mat.elevation-classes();
+  @include mat.app-background();
   // @include mat.card-theme($my-theme);
   // @include mat.progress-bar-theme($my-theme);
   @include mat.tooltip-theme($my-theme);
