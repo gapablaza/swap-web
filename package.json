@@ -9,11 +9,7 @@
     "config": "ts-node src/environments/set-env.ts",
     "config:prod": "ts-node src/environments/set-env.prod.ts",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test",
-    "dev:ssr": "ng run swap-web:serve-ssr",
-    "serve:ssr": "node dist/swap-web/server/main.js",
-    "build:ssr": "ng build && ng run swap-web:server",
-    "prerender": "ng run swap-web:prerender"
+    "test": "ng test"
   },
   "private": true,
   "dependencies": {
@@ -29,10 +25,8 @@
     "@angular/material": "^19.2.19",
     "@angular/platform-browser": "^19.2.25",
     "@angular/platform-browser-dynamic": "^19.2.25",
-    "@angular/platform-server": "^19.2.25",
     "@angular/router": "^19.2.25",
     "@angular/service-worker": "^19.2.25",
-    "@angular/ssr": "^19.2.27",
     "@ngrx/component-store": "^19.2.1",
     "@ngrx/effects": "^19.2.1",
     "@ngrx/store": "^19.2.1",
