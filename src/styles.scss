@@ -6,22 +6,64 @@
 // https://github.com/KittyGiraudel/sass-boilerplate
 
 // 1. Configuration and helpers
-@import
-  'styles/abstracts/variables',
-  'styles/abstracts/functions',
-  'styles/abstracts/mixins';
+@use 'styles/abstracts/variables' as *;
+@use 'styles/abstracts/functions' as *;
+@use 'styles/abstracts/mixins' as *;
 
 // 2. Vendors
-@import
-  'styles/vendors/normalize';
+@use 'styles/vendors/normalize' as *;
 
 // 3. Base stuff
-@import
-  'styles/base/base',
-  'styles/base/fonts',
-  'styles/base/typography',
-  'styles/base/helpers';
+@use 'styles/base/base' as *;
+@use 'styles/base/fonts' as *;
+@use 'styles/base/typography' as *;
+@use 'styles/base/helpers' as *;
 
+
+// 4. Layout-related sections (use must be declared before any rules)
+@use 'styles/layout/header' as *;
+@use 'styles/layout/footer' as *;
+@use 'styles/layout/sidenav' as *;
+
+// 5. Components
+@use 'styles/components/alert' as *;
+@use 'styles/components/card' as *;
+@use 'styles/components/collection-item' as *;
+@use 'styles/components/controls-std' as *;
+@use 'styles/components/image-upload' as *;
+@use 'styles/components/images-grid' as *;
+@use 'styles/components/list-collections' as *;
+@use 'styles/components/list-std' as *;
+@use 'styles/components/list-users' as *;
+@use 'styles/components/pagination' as *;
+@use 'styles/components/report' as *;
+@use 'styles/components/snackbar' as *;
+@use 'styles/components/tables' as *;
+@use 'styles/components/trades' as *;
+@use 'styles/components/trust-score' as *;
+
+// 6. Page-specific styles
+// commented partials kept commented
+// @use 'styles/pages/collection' as *;
+@use 'styles/pages/error' as *;
+@use 'styles/pages/explore' as *;
+@use 'styles/pages/home' as *;
+@use 'styles/pages/item' as *;
+@use 'styles/pages/login' as *;
+// @use 'styles/pages/message' as *;
+@use 'styles/pages/moderation' as *;
+// @use 'styles/pages/new-collection' as *;
+@use 'styles/pages/offline' as *;
+@use 'styles/pages/pages' as *;
+@use 'styles/pages/publisher' as *;
+@use 'styles/pages/search' as *;
+// @use 'styles/pages/settings' as *;
+@use 'styles/pages/trades' as *;
+// @use 'styles/pages/user' as *;
+
+// 7. Themes
+@use 'styles/themes/palette' as *;
+@use 'styles/themes/default' as *;
 
 // always include only once per project
 @include mat.elevation-classes();
@@ -34,7 +76,6 @@ $my-theme-typography: mat.m2-define-typography-config(
 );
 
 // define 3 theme color
-@import 'styles/themes/palette';
 $my-theme-primary: mat.m2-define-palette($swap-primary-v2, 900);
 $my-theme-accent: mat.m2-define-palette($swap-accent-v2, 300);
 $my-theme-warn: mat.m2-define-palette($swap-warn-v1, A200);
@@ -108,50 +149,4 @@ $my-theme: mat.m2-define-light-theme((
 }
 
 
-// 4. Layout-related sections
-@import
-  'styles/layout/header',
-  'styles/layout/footer',
-  'styles/layout/sidenav';
-
-// 5. Components
-@import
-  'styles/components/alert',
-  'styles/components/card',
-  'styles/components/collection-item',
-  'styles/components/controls-std',
-  'styles/components/image-upload',
-  'styles/components/images-grid',
-  'styles/components/list-collections',
-  'styles/components/list-std',
-  'styles/components/list-users',
-  'styles/components/pagination',
-  'styles/components/report',
-  'styles/components/snackbar',
-  'styles/components/tables',
-  'styles/components/trades',
-  'styles/components/trust-score';
-
-// 6. Page-specific styles
-@import
-  // 'styles/pages/collection',
-  'styles/pages/error',
-  'styles/pages/explore',
-  'styles/pages/home',
-  'styles/pages/item',
-  'styles/pages/login',
-  // 'styles/pages/message',
-  'styles/pages/moderation',
-  // 'styles/pages/new-collection',
-  'styles/pages/offline',
-  'styles/pages/pages',
-  'styles/pages/publisher',
-  'styles/pages/search',
-  // 'styles/pages/settings',
-  'styles/pages/trades'
-  // 'styles/pages/user'
-  ;
-
-// 7. Themes
-@import
-  'styles/themes/default';
+// Layouts, components, pages and themes are loaded above with @use

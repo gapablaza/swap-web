@@ -1,4 +1,4 @@
-@use "@angular/material" as mat;
+@use '../abstracts' as abs;
 
 .list-of-collections {
   margin-bottom: var(--gap);
@@ -91,7 +91,7 @@
 }
 
 .horizontal-card {
-  @include mat.elevation(2);
+  @include abs.elevation(2);
 
   height: 250px;
   border-radius: 0 10px 10px 0;
@@ -101,7 +101,7 @@
   transition: .2s;
 
   &:hover {
-    @include mat.elevation(8);
+    @include abs.elevation(8);
   }
 
   a {
