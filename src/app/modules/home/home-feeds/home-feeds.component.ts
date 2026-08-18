@@ -1,5 +1,5 @@
 import { DatePipe, NgClass, NgSwitch, NgSwitchCase } from '@angular/common';
-import { ChangeDetectorRef, Component, OnDestroy, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnDestroy, OnInit, Injector, runInInjectionContext } from '@angular/core';
 import {
   Database,
   orderByChild,
@@ -24,11 +24,11 @@ export class HomeFeedsComponent implements OnInit, OnDestroy {
   isLoaded = false;
   subs: Subscription = new Subscription();
 
-  constructor(private firebaseDB: Database, private cdr: ChangeDetectorRef) {}
+  constructor(private firebaseDB: Database, private cdr: ChangeDetectorRef, private injector: Injector) {}
 
   ngOnInit(): void {
-    let feedsSub = stateChanges(
-      query(ref(this.firebaseDB, `feedsHome`), orderByChild('timestamp'))
+    let feedsSub = runInInjectionContext(this.injector, () =>
+      stateChanges(query(ref(this.firebaseDB, `feedsHome`), orderByChild('timestamp')))
     ).subscribe((obj) => {
       if (obj.event != 'child_added') return;
 

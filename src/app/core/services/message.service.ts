@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Injector, runInInjectionContext } from '@angular/core';
 import {
   Database,
   list,
@@ -11,23 +11,25 @@ import {
   serverTimestamp,
   update,
 } from '@angular/fire/database';
-import { Observable, combineLatest, filter, from, map, take } from 'rxjs';
+import { Observable, combineLatest, concatMap, filter, from, map, take } from 'rxjs';
 
 import { Message, User } from '../models';
 
 @Injectable()
 export class MessageService {
-  constructor(private firebaseDB: Database) {}
+  constructor(private firebaseDB: Database, private injector: Injector) {}
 
   resume(userId: number): Observable<Message[]> {
-    const usersBL$ = list(
-      ref(this.firebaseDB, `userBlacklist/userId_${userId}`)
+    const usersBL$ = runInInjectionContext(this.injector, () =>
+      list(ref(this.firebaseDB, `userBlacklist/userId_${userId}`))
     ).pipe(map((snapshot) => snapshot.map((mess) => mess.snapshot.key)));
 
-    const resume$ = list(
-      query(
-        ref(this.firebaseDB, `userResume/userId_${userId}`),
-        orderByChild('timestamp')
+    const resume$ = runInInjectionContext(this.injector, () =>
+      list(
+        query(
+          ref(this.firebaseDB, `userResume/userId_${userId}`),
+          orderByChild('timestamp')
+        )
       )
     ).pipe(map((snapshot) => snapshot.map((mess) => mess.snapshot)));
 
@@ -42,12 +44,12 @@ export class MessageService {
   }
 
   unreads(userId: number): Observable<number> {
-    const usersBL$ = list(
-      ref(this.firebaseDB, `userBlacklist/userId_${userId}`)
+    const usersBL$ = runInInjectionContext(this.injector, () =>
+      list(ref(this.firebaseDB, `userBlacklist/userId_${userId}`))
     ).pipe(map((snapshot) => snapshot.map((mess) => mess.snapshot.key)));
 
-    const unreads$ = list(
-      ref(this.firebaseDB, `unreadUserMessages/userId_${userId}`)
+    const unreads$ = runInInjectionContext(this.injector, () =>
+      list(ref(this.firebaseDB, `unreadUserMessages/userId_${userId}`))
     ).pipe(map((snapshot) => snapshot.map((mess) => mess.snapshot)));
 
     return combineLatest([usersBL$, unreads$]).pipe(
@@ -66,7 +68,9 @@ export class MessageService {
       usersUrl = `userId_${userId}/userId_${otherUserId}`;
     }
 
-    return list(ref(this.firebaseDB, `userMessages/${usersUrl}`)).pipe(
+    return runInInjectionContext(this.injector, () =>
+      list(ref(this.firebaseDB, `userMessages/${usersUrl}`))
+    ).pipe(
       map((snapshot) => snapshot.map((mess) => mess.snapshot.val() as Message)),
       map((messages) => {
         let actualDate = '';
@@ -109,56 +113,60 @@ export class MessageService {
     };
 
     return from(
-      push(ref(this.firebaseDB, `userMessages/${usersUrl}`), newMessage).then(
-        () => {
-          let updates: any = {};
-          updates[`userResume/userId_${user.id}/userId_${otherUser.id}`] = {
-            ...newMessage,
-            unread: true,
-          };
-          updates[`userResume/userId_${otherUser.id}/userId_${user.id}`] = {
-            ...newMessage,
-            unread: true,
-          };
-          updates[
-            `unreadUserMessages/userId_${otherUser.id}/userId_${user.id}`
-          ] = newMessage;
-          return update(ref(this.firebaseDB), updates);
-        }
-      )
+      runInInjectionContext(this.injector, () =>
+        push(ref(this.firebaseDB, `userMessages/${usersUrl}`), newMessage)
+      ).then(() => {
+        let updates: any = {};
+        updates[`userResume/userId_${user.id}/userId_${otherUser.id}`] = {
+          ...newMessage,
+          unread: true,
+        };
+        updates[`userResume/userId_${otherUser.id}/userId_${user.id}`] = {
+          ...newMessage,
+          unread: true,
+        };
+        updates[
+          `unreadUserMessages/userId_${otherUser.id}/userId_${user.id}`
+        ] = newMessage;
+        return runInInjectionContext(this.injector, () => update(ref(this.firebaseDB), updates));
+      })
     );
   }
 
   archive(userId: number, otherUserId: number): Observable<void> {
     return from(
-      update(
-        ref(
-          this.firebaseDB,
-          `userResume/userId_${userId}/userId_${otherUserId}`
-        ),
-        { archived: true }
+      runInInjectionContext(this.injector, () =>
+        update(
+          ref(
+            this.firebaseDB,
+            `userResume/userId_${userId}/userId_${otherUserId}`
+          ),
+          { archived: true }
+        )
       )
     );
   }
 
   cleanUnread(userId: number, otherUserId: number): Observable<unknown> {
-    const unreadRef = ref(
-      this.firebaseDB,
-      `unreadUserMessages/userId_${userId}/userId_${otherUserId}`
-    );
+    return runInInjectionContext(this.injector, () => {
+      const unreadRef = ref(
+        this.firebaseDB,
+        `unreadUserMessages/userId_${userId}/userId_${otherUserId}`
+      );
 
-    return objectVal(unreadRef).pipe(
-      filter((resp) => resp !== null),
-      map(() => from(remove(unreadRef)))
-    );
+      return objectVal(unreadRef).pipe(
+        filter((resp) => resp !== null),
+        concatMap(() => from(remove(unreadRef)))
+      );
+    });
   }
 
   conversationArchived(
     userId: number,
     otherUserId: number
   ): Observable<boolean> {
-    return objectVal(
-      ref(this.firebaseDB, `userResume/userId_${userId}/userId_${otherUserId}`)
+    return runInInjectionContext(this.injector, () =>
+      objectVal(ref(this.firebaseDB, `userResume/userId_${userId}/userId_${otherUserId}`))
     ).pipe(map((resp: any) => resp && resp.archived === true));
   }
 }

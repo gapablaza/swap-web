@@ -4,6 +4,8 @@ import {
   Inject,
   OnInit,
   ViewChild,
+  Injector,
+  runInInjectionContext,
 } from '@angular/core';
 import { AsyncPipe, DOCUMENT } from '@angular/common';
 import {
@@ -60,6 +62,7 @@ export class AppComponent implements OnInit {
     private uiSrv: UIService,
     private router: Router,
     private store: Store,
+    private injector: Injector,
     @Inject(DOCUMENT) private document: Document
   ) {
     // 1. Agrega scripts de GA al index.html
@@ -144,9 +147,11 @@ export class AppComponent implements OnInit {
           scope: '__',
         })
         .then((ServiceWorkerRegistration) => {
-          onMessage(this.fbMessaging, (payload) => {
-            this.uiSrv.showSuccess('Tienes un nuevo mensaje!');
-          });
+          runInInjectionContext(this.injector, () =>
+            onMessage(this.fbMessaging, (payload) => {
+              this.uiSrv.showSuccess('Tienes un nuevo mensaje!');
+            })
+          );
         });
     }
 

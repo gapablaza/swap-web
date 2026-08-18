@@ -1,4 +1,4 @@
-import { Injectable, Injector } from '@angular/core';
+import { Injectable, Injector, runInInjectionContext } from '@angular/core';
 import { HttpParams } from '@angular/common/http';
 import { Auth, signInWithCustomToken, signOut } from '@angular/fire/auth';
 import {
@@ -152,7 +152,7 @@ export class AuthenticationService {
     return this.apiSrv.get('/v2/me/firebase').pipe(
       take(1),
       concatMap((data: any) => {
-        return from(signInWithCustomToken(this.firebaseAuth, data.tokenFB));
+        return runInInjectionContext(this.injector, () => from(signInWithCustomToken(this.firebaseAuth, data.tokenFB)));
       })
     );
   }
@@ -170,7 +170,7 @@ export class AuthenticationService {
           this.firebaseDB,
           `users/userId_${authUser.id}/notificationTokens/${token}`
         );
-        return from(set(notificationTokenRef, serverTimestamp()));
+        return runInInjectionContext(this.injector, () => from(set(notificationTokenRef, serverTimestamp())));
       })
     );
   }
@@ -339,35 +339,37 @@ export class AuthenticationService {
   logoutFromFirebase(authUser: User) {
     // si se habilitaron las notificaciones
     // borramos el token del cliente y servidor
-    if (Notification.permission === 'granted') {
-      getToken(this.firebaseMessaging, {
-        vapidKey: environment.vapidKey,
-      })
-        .then((token) => {
-          if (token) {
-            const tokenRef = ref(
-              this.firebaseDB,
-              `users/userId_${authUser.id}/notificationTokens/${token}`
-            );
-
-            return deleteToken(this.firebaseMessaging).then(() =>
-              set(tokenRef, null)
-            );
-          } else {
-            return;
-          }
+    runInInjectionContext(this.injector, () => {
+      if (Notification.permission === 'granted') {
+        getToken(this.firebaseMessaging, {
+          vapidKey: environment.vapidKey,
         })
-        .then(() =>
-          signOut(this.firebaseAuth).catch((error) => console.log(error))
-        )
-        .catch((error) => {
-          console.error('Error deleting token', error);
-        });
+          .then((token) => {
+            if (token) {
+              const tokenRef = ref(
+                this.firebaseDB,
+                `users/userId_${authUser.id}/notificationTokens/${token}`
+              );
 
-      // si no existe token en el navegador
-    } else {
-      signOut(this.firebaseAuth).catch((error) => console.log(error));
-    }
+              return deleteToken(this.firebaseMessaging).then(() =>
+                set(tokenRef, null)
+              );
+            } else {
+              return;
+            }
+          })
+          .then(() =>
+            signOut(this.firebaseAuth).catch((error) => console.log(error))
+          )
+          .catch((error) => {
+            console.error('Error deleting token', error);
+          });
+
+        // si no existe token en el navegador
+      } else {
+        signOut(this.firebaseAuth).catch((error) => console.log(error));
+      }
+    });
   }
 
   delete(): Observable<string> {
@@ -380,7 +382,7 @@ export class AuthenticationService {
     const updates: { [key: string]: any } = {};
     const authStatusPath = `onlineUsers/userId_${userId}`;
     const prevStatusPath = `onlineUsers/${this.getAnonymousId()}`;
-    
+
     if (status) {
       updates[authStatusPath] = serverTimestamp();
       updates[prevStatusPath] = null;
@@ -389,22 +391,23 @@ export class AuthenticationService {
       updates[prevStatusPath] = serverTimestamp();
     }
 
-    update(ref(this.firebaseDB), updates).catch((error) => console.log(error));
+    runInInjectionContext(this.injector, () => {
+      update(ref(this.firebaseDB), updates).catch((error) => console.log(error));
+    });
   }
 
   setAnonymousOnlineStatus(status: boolean) {
     const anonymousUserId = this.getAnonymousId();
 
     if (anonymousUserId) {
-      const statusRef = ref(this.firebaseDB, `onlineUsers/${anonymousUserId}`);
-      if (status) {
-        set(statusRef, serverTimestamp()).catch((error) => console.log(error));
-      } else {
-        set(statusRef, null).catch((error) => console.log(error));
-      }
+      runInInjectionContext(this.injector, () => {
+        const statusRef = ref(this.firebaseDB, `onlineUsers/${anonymousUserId}`);
+        set(statusRef, status ? serverTimestamp() : null)
+          .catch((error) => console.log(error));
+      });
     }
   }
-  
+
   getAnonymousId(): String {
     if (!localStorage.getItem('anonymousId')) {
       const now = new Date().getTime();
@@ -416,7 +419,7 @@ export class AuthenticationService {
   }
 
   onlineUsersCount(): Observable<number> {
-    return list(ref(this.firebaseDB, 'onlineUsers')).pipe(
+    return runInInjectionContext(this.injector, () => list(ref(this.firebaseDB, 'onlineUsers'))).pipe(
       map((list) => list.length)
     );
   }
