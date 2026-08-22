@@ -1,9 +1,13 @@
 <section class="user user-section">
   <app-user-summary [showBackButton]="true"></app-user-summary>
-  @if (isLoaded$ | async) {
+
+  @if (isLoaded()) {
   <div class="user-collections flex-full">
-    <app-user-collections-list [collections]="collections()" [showEditButton]="showEditButton"
-      (onOpenDetails)="onOpenDetails($event)"></app-user-collections-list>
+    <app-user-collections-list
+      [collections]="collections()"
+      [showEditButton]="showEditButton()"
+      (onOpenDetails)="onOpenDetails($event)">
+    </app-user-collections-list>
   </div>
   } @else {
   <div class="loading-indicator">

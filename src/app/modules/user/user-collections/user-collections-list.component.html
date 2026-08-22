@@ -23,11 +23,6 @@
                     </mat-select>
                 </mat-form-field>
             </div>
-            <!-- <div class="controls-std-settings">
-                <a class="btn" mat-stroked-button color="primary" (click)="showFilters = !showFilters">
-                    <mat-icon>filter_list</mat-icon> Filtros
-                </a>
-            </div> -->
             <div class="controls-std-settings">
                 <button mat-icon-button [color]="showFilters ? 'accent' : 'primary'"
                     aria-label="Button for show filter options" (click)="showFilters = !showFilters">
@@ -65,7 +60,9 @@
                 <div class="list-item-content flex-full">
                     <div class="list-item-title">
                         <a
-                          href="javascript:void(0)"
+                          [routerLink]="['./']"
+                          [queryParams]="{ viewCollection: col.id }"
+                          queryParamsHandling="merge"
                           (click)="$event.preventDefault(); onOpenDetails.emit(col)">
                             {{ col.name }}
                         </a>
