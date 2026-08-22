@@ -13,7 +13,8 @@
             <div class="controls-std-order">
                 <mat-form-field appearance="outline">
                     <mat-label>Ordenar por</mat-label>
-                    <mat-select [(value)]="sortOptionSelected">
+                    <mat-select [value]="sortOptionSelected()"
+                        (selectionChange)="onSortChange($event.value)">
                         @for (option of sortOptions; track option.selectValue) {
                         <mat-option [value]="option.selectValue">
                             {{ option.selectName }}
@@ -41,14 +42,16 @@
             <mat-form-field class="controls-search" appearance="outline">
                 <mat-label>Filtrar por nombre, ID o editorial</mat-label>
                 <mat-icon matPrefix>search</mat-icon>
-                <input matInput type="text" [(ngModel)]="searchText">
+                <input matInput type="text" [ngModel]="searchText()"
+                    (ngModelChange)="onSearchTextChange($event)">
                 @if (searchText()) {
                 <button matSuffix mat-icon-button aria-label="Clear" (click)="onClearFilter()">
                     <mat-icon>close</mat-icon>
                 </button>
                 }
             </mat-form-field>
-            <mat-slide-toggle class="ml-auto" (change)="onToggleCompleted($event)" (checked)="hideCompleted()">
+            <mat-slide-toggle class="ml-auto" (change)="onToggleCompleted($event)"
+                [checked]="hideCompleted()">
                 Ocultar completos
             </mat-slide-toggle>
         </div>
@@ -61,7 +64,9 @@
             <div class="list-item-main">
                 <div class="list-item-content flex-full">
                     <div class="list-item-title">
-                        <a [routerLink]="['./']" (click)="onOpenDetails.emit(col)">
+                        <a
+                          href="javascript:void(0)"
+                          (click)="$event.preventDefault(); onOpenDetails.emit(col)">
                             {{ col.name }}
                         </a>
                     </div>

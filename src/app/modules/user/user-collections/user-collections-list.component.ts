@@ -4,9 +4,10 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  effect,
   EventEmitter,
   input,
+  OnDestroy,
+  OnInit,
   Output,
   signal,
 } from '@angular/core';
@@ -20,7 +21,8 @@ import {
   MatSlideToggleChange,
   MatSlideToggleModule,
 } from '@angular/material/slide-toggle';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Subscription } from 'rxjs';
 import { orderBy } from 'lodash-es';
 
 import {
@@ -51,7 +53,7 @@ import { PaginationComponent } from 'src/app/shared/components/pagination/pagina
         PaginationComponent,
     ]
 })
-export class UserCollectionsListComponent {
+export class UserCollectionsListComponent implements OnInit, OnDestroy {
   @Output() onOpenDetails = new EventEmitter<Collection>();
   collections = input.required<Collection[]>();
   showEditButton = input<boolean>(false);
@@ -65,6 +67,7 @@ export class UserCollectionsListComponent {
   recordsPerPage = 50;
   defaultUserImage = DEFAULT_USER_PROFILE_IMG;
   defaultCollectionImage = DEFAULT_COLLECTION_IMG;
+  private queryParamsSubscription = new Subscription();
   sortOptions = [
     {
       selectName: 'Nombre',
@@ -171,27 +174,71 @@ export class UserCollectionsListComponent {
   }
 
   onClearFilter() {
-    this.searchText.set('');
+    this.onSearchTextChange('');
+  }
+
+  onSearchTextChange(searchText: string) {
+    this.updateQueryParams({
+      q: searchText.trim() || null,
+      page: null,
+    });
+  }
+
+  onSortChange(sortOption: string) {
+    this.updateQueryParams({
+      sortBy: sortOption === 'name' ? null : sortOption,
+      page: null,
+    });
   }
 
   onToggleCompleted(e: MatSlideToggleChange) {
     const { checked } = e;
-    this.hideCompleted.set(checked);
+    this.updateQueryParams({
+      completed: checked ? 'true' : null,
+      page: null,
+    });
   }
 
   onPageChange(page: number) {
-    this.pageSelected.set(page);
+    this.updateQueryParams({ page: page === 1 ? null : page });
   }
 
-  constructor() {
-    registerLocaleData(es);
+  private updateQueryParams(
+    queryParams: Record<string, string | number | null>
+  ) {
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams,
+      queryParamsHandling: 'merge',
+    });
+  }
 
-    effect(
-      () => {
-        this.searchText();
-        this.hideCompleted();
-        this.pageSelected.set(1);
-      }
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router
+  ) {
+    registerLocaleData(es);
+  }
+
+  ngOnInit() {
+    this.queryParamsSubscription.add(
+      this.route.queryParams.subscribe((params) => {
+        const sortOption = this.sortOptions.some(
+          (option) => option.selectValue === params['sortBy']
+        )
+          ? params['sortBy']
+          : 'name';
+        const page = Number.parseInt(params['page'], 10);
+
+        this.sortOptionSelected.set(sortOption);
+        this.searchText.set(params['q'] || '');
+        this.hideCompleted.set(params['completed'] === 'true');
+        this.pageSelected.set(Number.isInteger(page) && page > 0 ? page : 1);
+      })
     );
+  }
+
+  ngOnDestroy() {
+    this.queryParamsSubscription.unsubscribe();
   }
 }
