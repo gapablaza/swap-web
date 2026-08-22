@@ -1,9 +1,9 @@
 <div class="collection-visual">
     <div class="collection-links">
         @if (showBackButton) {
-        <a class="btn" mat-stroked-button color="primary" [routerLink]="['../']">
+        <button mat-stroked-button color="primary" (click)="goBack()">
             <mat-icon>arrow_back</mat-icon> Volver
-        </a>
+        </button>
         }
         <button mat-stroked-button aria-label="Compartir" (click)="onShare()">
             <mat-icon>share</mat-icon> Compartir

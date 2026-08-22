@@ -51,6 +51,9 @@ Thumbs.db
 *-debug.log
 .runtimeconfig.json
 
+# Firebase Service Worker generado
+/src/firebase-messaging-sw.js
+
 # Environments
 /src/environments/environment.prod.ts
 /src/environments/environment.ts
