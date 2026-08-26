@@ -33,7 +33,10 @@ export const messagesActions = createActionGroup({
     'Archive Conversation Success': emptyProps(),
     'Archive Conversation Failure': props<{ error: string }>(),
 
-    'Send Message': props<{ otherUser: User, message: string }>(),
+    'Send Message': props<{
+      otherUser: Pick<User, 'id' | 'displayName' | 'image' | 'disabled'>;
+      message: string;
+    }>(),
     'Send Message Success': emptyProps(),
     'Send Message Failure': props<{ error: string }>(),
 

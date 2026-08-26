@@ -7,7 +7,7 @@ import {
   isSupported,
   Messaging,
 } from '@angular/fire/messaging';
-import { Database, list, ref, serverTimestamp, set, update } from '@angular/fire/database';
+import { Database, get, list, ref, serverTimestamp, set, update } from '@angular/fire/database';
 import { Observable, concatMap, filter, from, map, take } from 'rxjs';
 
 import { User } from '../models';
@@ -419,8 +419,10 @@ export class AuthenticationService {
   }
 
   onlineUsersCount(): Observable<number> {
-    return runInInjectionContext(this.injector, () => list(ref(this.firebaseDB, 'onlineUsers'))).pipe(
-      map((list) => list.length)
-    );
+    return from(
+      runInInjectionContext(this.injector, () =>
+        get(ref(this.firebaseDB, 'onlineUsers'))
+      )
+    ).pipe(map((snapshot) => snapshot.size));
   }
 }

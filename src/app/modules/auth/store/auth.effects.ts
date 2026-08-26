@@ -4,16 +4,16 @@ import { Store } from '@ngrx/store';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import {
   catchError,
+  EMPTY,
   exhaustMap,
   filter,
   from,
-  interval,
   map,
   of,
-  startWith,
   switchMap,
   take,
   takeUntil,
+  timer,
   tap,
   withLatestFrom,
 } from 'rxjs';
@@ -683,13 +683,12 @@ export class AuthEffects {
   onlineUsersCount$ = createEffect(() =>
     this.actions$.pipe(
       ofType(authActions.getOnlineUsersCount),
-      switchMap(() =>
-        interval(15000).pipe(
-          startWith(0),
-          switchMap(() =>
+      exhaustMap(() =>
+        timer(0, 15000).pipe(
+          exhaustMap(() =>
             this.authSrv.onlineUsersCount().pipe(
               map((count) => authActions.setOnlineUsersCount({ count })),
-              catchError((error) => of(error))
+              catchError(() => EMPTY)
             )
           )
         )

@@ -69,7 +69,12 @@ export class MessageWithUserComponent implements OnInit, OnDestroy {
 
     this.store.dispatch(
       messagesActions.sendMessage({
-        otherUser: this.otherUser,
+        otherUser: {
+          id: this.otherUser.id,
+          displayName: this.otherUser.displayName,
+          image: this.otherUser.image,
+          disabled: this.otherUser.disabled,
+        },
         message: this.newMessageText.trim().substring(0, 500),
       })
     );

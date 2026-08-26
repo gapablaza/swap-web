@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Actions, createEffect, ofType } from '@ngrx/effects';
 import {
   catchError,
+  concatMap,
   exhaustMap,
   filter,
   map,
@@ -153,7 +154,7 @@ export class MessageEffects {
       withLatestFrom(this.store.select(authFeature.selectUser)),
       filter(([action, user]) => user.disabled !== true),
       filter(([action, user]) => action.otherUser.disabled !== true),
-      switchMap(([action, user]) =>
+      concatMap(([action, user]) =>
         this.messageSrv.send(user, action.otherUser, action.message).pipe(
           map(() => messagesActions.sendMessageSuccess()),
           catchError((error) =>
