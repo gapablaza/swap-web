@@ -1,98 +1,119 @@
-@if (isLoaded$ | async) {
+@if (isLoaded()) {
 <section class="settings-section">
-    <div class="settings-profile card">
+  <div class="settings-profile card">
 
-        <div class="avatar-preview">
-            <img class="" [src]="(authUser$ | async)?.image || defaultUserImage"
-                [alt]="(authUser$ | async)?.displayName" crossorigin="anonymous">
-            <div class="avatar-actions">
-                <a class="btn" mat-raised-button color="accent" (click)="onNewImage()">
-                    <mat-icon>upload</mat-icon> Nueva imagen
-                </a>
-                @if ((authUser$ | async)?.image) {
-                <a class="btn" mat-stroked-button (click)="onDeleteImage()">
-                    <mat-icon>delete</mat-icon> Eliminar
-                </a>
-                }
-            </div>
-        </div>
-
-        <div class="edit-profile">
-            <form [formGroup]="updateForm" (ngSubmit)="onSubmit()">
-
-                <div class="form-field-slide">
-                    <mat-slide-toggle formControlName="active">Realizando cambios</mat-slide-toggle>
-                    <p class="mat-hint">
-                        Si deshabilitas esta opción no aparecerás en los posibles cambios (ni podrás ver los tuyos) y
-                        una alerta se desplegará al consultar tu perfil de usuario.
-                    </p>
-                </div>
-
-                <mat-form-field appearance="outline">
-                    <mat-label>Nombre</mat-label>
-                    <input matInput #name formControlName="name">
-                    <mat-hint align="start">
-                        Asegúrate de usar un nombre por el cual los demás te puedan reconocer y buscar fácilmente.
-                    </mat-hint>
-                    <mat-hint align="end">{{name.value.length || 0}}/40</mat-hint>
-                    @if (form['name'].errors) {
-                    <mat-error>Campo obligatorio. Debe tener entre 3 y 40 caracteres.
-                    </mat-error>
-                    }
-                </mat-form-field>
-
-                @if (isApiLoaded) {
-                <ng-container>
-                    <mat-form-field appearance="outline">
-                        <mat-label>Ubicación</mat-label>
-                        <input matInput formControlName="location" type="text" maxlength="100"
-                            (keydown.enter)="$event.preventDefault()" (change)="onChange($event)"
-                            (blur)="onBlur($event)" placeholder="Search Location" #search />
-                        <mat-hint align="start">
-                            Indica la ciudad donde vives actualmente para que así los demás usuarios sepan cuán cerca
-                            estás de ellos, lo que facilitará los futuros intercambios.
-                        </mat-hint>
-                        @if (form['location'].errors) {
-                        <mat-error>Campo obligatorio. Debes escribir y seleccionar una
-                            ubicación del listado.</mat-error>
-                        }
-                    </mat-form-field>
-                </ng-container>
-                }
-
-                <mat-form-field appearance="outline">
-                    <mat-label>Descripción</mat-label>
-                    <textarea #bio matInput formControlName="bio" maxlength="400" rows="4"></textarea>
-                    <mat-hint align="start">
-                        Ingresa una breve biografía para que todos sepan quién eres y cómo te pueden contactar
-                        (opcional).
-                    </mat-hint>
-                    <mat-hint align="end">{{bio.value.length || 0}}/400</mat-hint>
-                    @if (form['bio'].errors) {
-                    <mat-error>Debes ingresar como máximo 400 caracteres.</mat-error>
-                    }
-                </mat-form-field>
-
-                <button mat-raised-button [disabled]="(isProcessing$ | async) || updateForm.invalid"
-                    color="accent">Guardar</button>
-
-            </form>
-        </div>
-
+    <div class="avatar-preview">
+      <img class="" [src]="authUser().image || defaultUserImage"
+        [alt]="authUser().displayName" crossorigin="anonymous">
+      <div class="avatar-actions">
+        <a class="btn" mat-raised-button color="accent" (click)="onNewImage()">
+          <mat-icon>upload</mat-icon> Nueva imagen
+        </a>
+        @if (authUser().image) {
+        <a class="btn" mat-stroked-button (click)="onDeleteImage()">
+          <mat-icon>delete</mat-icon> Eliminar
+        </a>
+        }
+      </div>
     </div>
+
+    <div class="edit-profile">
+      <form [formGroup]="updateForm" (ngSubmit)="onSubmit()">
+
+        <div class="form-field-slide">
+          <mat-slide-toggle formControlName="active">Realizando cambios</mat-slide-toggle>
+          <p class="mat-hint">
+            Si deshabilitas esta opción no aparecerás en los posibles cambios (ni podrás ver los tuyos) y
+            una alerta se desplegará al consultar tu perfil de usuario.
+          </p>
+        </div>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre</mat-label>
+          <input matInput #name formControlName="name">
+          <mat-hint align="start">
+            Asegúrate de usar un nombre por el cual los demás te puedan reconocer y buscar fácilmente.
+          </mat-hint>
+          <mat-hint align="end">{{name.value.length || 0}}/40</mat-hint>
+          @if (form['name'].errors) {
+          <mat-error>Campo obligatorio. Debe tener entre 3 y 40 caracteres.
+          </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>País</mat-label>
+          <mat-select
+            formControlName="countryId"
+            (selectionChange)="onCountryChange($event.value)"
+          >
+            @for (country of countries(); track country.id) {
+              <mat-option [value]="country.id">{{ country.name }}</mat-option>
+            }
+          </mat-select>
+          <mat-hint align="start">
+            Selecciona el país en el que resides actualmente.
+          </mat-hint>
+          @if (form['countryId'].errors) {
+          <mat-error>Debes elegir un país válido.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Ciudad</mat-label>
+          <input matInput required
+            [formControl]="citySearchControl"
+            [matAutocomplete]="cityAutocomplete"
+            [errorStateMatcher]="cityErrorStateMatcher"
+            placeholder="Escribe para buscar tu ciudad">
+          <mat-autocomplete
+            #cityAutocomplete="matAutocomplete"
+            (optionSelected)="onCitySelected($event.option.value)">
+            @for (city of cityOptions(); track city.id) {
+              <mat-option [value]="city">{{ city.name }}</mat-option>
+            }
+          </mat-autocomplete>
+          <mat-hint align="start">
+            Indica la ciudad donde vives actualmente para que así los demás usuarios sepan cuán cerca estás de ellos.
+          </mat-hint>
+          @if (form['cityId'].hasError('required') && form['cityId'].touched) {
+          <mat-error>Campo obligatorio. Debes seleccionar una ciudad del listado.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Descripción</mat-label>
+          <textarea #bio matInput formControlName="bio" maxlength="400" rows="4"></textarea>
+          <mat-hint align="start">
+            Ingresa una breve biografía para que todos sepan quién eres y cómo te pueden contactar
+            (opcional).
+          </mat-hint>
+          <mat-hint align="end">{{bio.value.length || 0}}/400</mat-hint>
+          @if (form['bio'].errors) {
+          <mat-error>Debes ingresar como máximo 400 caracteres.</mat-error>
+          }
+        </mat-form-field>
+
+        <button mat-raised-button [disabled]="isProcessing() || updateForm.invalid"
+          color="accent">Guardar</button>
+
+      </form>
+    </div>
+
+  </div>
 </section>
 } @else {
 <div class="loading-indicator">
-    <mat-spinner aria-label="cargando"></mat-spinner>
+  <mat-spinner aria-label="cargando"></mat-spinner>
 </div>
 }
 
 <ng-template #confirmDeleteDialog>
-    <p matDialogContent>Estás seguro de eliminar tu foto de perfil?</p>
-    <mat-dialog-actions align="end">
-        <button mat-button mat-dialog-close [disabled]="isProcessing$ | async">Cancelar</button>
-        <button mat-raised-button (click)="onConfirmDelete()" [disabled]="isProcessing$ | async" color="accent">
-            Eliminar
-        </button>
-    </mat-dialog-actions>
+  <p matDialogContent>Estás seguro de eliminar tu foto de perfil?</p>
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close [disabled]="isProcessing()">Cancelar</button>
+    <button mat-raised-button (click)="onConfirmDelete()" [disabled]="isProcessing()" color="accent">
+      Eliminar
+    </button>
+  </mat-dialog-actions>
 </ng-template>

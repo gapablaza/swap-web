@@ -1,11 +1,17 @@
 import { createFeature, createReducer, on } from '@ngrx/store';
 
+import { City, Country, User } from 'src/app/core';
 import { settingsActions } from './settings.actions';
-import { User } from 'src/app/core';
 
 interface State {
   title: string;
   subtitle: string;
+
+  countries: Country[];
+  citySearchResults: City[];
+  isCountriesLoading: boolean;
+  isCitySearchLoading: boolean;
+
   updateEmailRequested: boolean;
   blacklist: User[];
 
@@ -23,6 +29,12 @@ interface State {
 const initialState: State = {
   title: 'Editar perfil',
   subtitle: 'Define tus datos de acceso público',
+
+  countries: [],
+  citySearchResults: [],
+  isCountriesLoading: false,
+  isCitySearchLoading: false,
+
   updateEmailRequested: false,
   blacklist: [],
 
@@ -76,6 +88,46 @@ export const settingsFeature = createFeature({
       title: 'Eliminar cuenta',
       subtitle: 'Eliminina de manera definitiva tus datos',
       isDeleteLoaded: true,
+    })),
+
+    // load countries
+    on(settingsActions.loadCountries, (state) => ({
+      ...state,
+      isCountriesLoading: true,
+      error: null,
+    })),
+    on(settingsActions.loadCountriesSuccess, (state, { countries }) => ({
+      ...state,
+      countries,
+      isCountriesLoading: false,
+    })),
+    on(settingsActions.loadCountriesFailure, (state, { error }) => ({
+      ...state,
+      isCountriesLoading: false,
+      error,
+    })),
+
+    // search cities
+    on(settingsActions.searchCities, (state) => ({
+      ...state,
+      isCitySearchLoading: true,
+      error: null,
+    })),
+    on(settingsActions.searchCitiesSuccess, (state, { cities }) => ({
+      ...state,
+      citySearchResults: cities,
+      isCitySearchLoading: false,
+    })),
+    on(settingsActions.searchCitiesFailure, (state, { error }) => ({
+      ...state,
+      citySearchResults: [],
+      isCitySearchLoading: false,
+      error,
+    })),
+    on(settingsActions.clearCitySearchResults, (state) => ({
+      ...state,
+      citySearchResults: [],
+      isCitySearchLoading: false,
     })),
 
     // update email

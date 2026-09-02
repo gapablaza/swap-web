@@ -1,5 +1,6 @@
 import { createActionGroup, emptyProps, props } from '@ngrx/store';
-import { User } from 'src/app/core';
+
+import { City, Country, User } from 'src/app/core';
 
 export const settingsActions = createActionGroup({
   source: 'Settings',
@@ -11,6 +12,17 @@ export const settingsActions = createActionGroup({
     'Load Notifications': emptyProps(),
     'Load Blacklist': emptyProps(),
     'Load Delete': emptyProps(),
+
+    // countries
+    'Load Countries': emptyProps(),
+    'Load Countries Success': props<{ countries: Country[] }>(),
+    'Load Countries Failure': props<{ error: string }>(),
+
+    // search cities
+    'Search Cities': props<{ countryId: number; query: string }>(),
+    'Search Cities Success': props<{ cities: City[] }>(),
+    'Search Cities Failure': props<{ error: string }>(),
+    'Clear City Search Results': emptyProps(),
 
     // update email
     'Update Email': props<{ email: string }>(),

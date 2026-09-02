@@ -3,6 +3,7 @@ export * from './evaluation.model';
 export * from './history.model';
 export * from './image.model';
 export * from './item.model';
+export * from './location.model';
 export * from './media.model';
 export * from './message.model';
 export * from './newCollection.model';

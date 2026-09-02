@@ -390,7 +390,8 @@ export class AuthEffects {
             active: action.active,
             name: action.name,
             bio: action.bio,
-            addressComponents: action.addressComponents,
+            cityId: action.cityId,
+            countryId: action.countryId,
           })
           .pipe(
             map(({ user, token }) => {

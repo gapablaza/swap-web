@@ -38,7 +38,9 @@ export interface User {
   lastLogin: string; //OK - CON TZ
   location: string | null; //OK
   location_city: string | null; //OK
+  cityId: number | null;
   location_country: string | null; //OK
+  countryId: number | null;
   notifyUnreadMessages: boolean; //OK
   registration: string; //OK - CON TZ
   trustScore: number | null; //OK

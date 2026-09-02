@@ -3,6 +3,7 @@ export * from './authentication.service';
 export * from './collection.service';
 export * from './connection.service';
 export * from './item.service';
+export * from './location.service';
 export * from './media.service';
 export * from './message.service';
 export * from './newCollection.service';

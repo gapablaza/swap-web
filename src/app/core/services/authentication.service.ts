@@ -190,11 +190,12 @@ export class AuthenticationService {
     active: boolean;
     name: string;
     bio?: string;
-    addressComponents: string;
+    cityId?: number | null;
+    countryId?: number | null;
   }): Observable<{ user: User; token: string }> {
     return this.apiSrv
-      .put('/v2/me', {
-        address_components: profile.addressComponents,
+      .put('/v3/me', {
+        city_id: profile.cityId ?? null,
         bio: profile.bio ? profile.bio : '',
         displayName: profile.name,
         status: profile.active ? 'active' : 'inactive',

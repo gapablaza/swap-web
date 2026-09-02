@@ -62,7 +62,8 @@ export const authActions = createActionGroup({
       active: boolean;
       name: string;
       bio?: string;
-      addressComponents: string;
+      cityId?: number | null;
+      countryId?: number | null;
     }>(),
     'Update Profile Success': props<{
       message: string;
