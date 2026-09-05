@@ -43,7 +43,7 @@
               [disabled]="isProcessing$ | async">Desbloquear</button>
             }
             @if ((isAuth$ | async) && !isSameUser) {
-            <input #reportUser style="display: none" type="text" [value]="(user$ | async)">
+            <input #reportUser style="display: none" type="text" [value]="(user$ | async)?.id">
             <button mat-menu-item #report (click)="onShowReportDialog(+reportUser.value)"
               [disabled]="isProcessing$ | async">Reportar</button>
             }
@@ -334,7 +334,7 @@
     <ul>
       <li>Este usuario no aparecerá en tus posibles cambios</li>
       <li>Este usuario no aparecerá en tu lista de mensajes</li>
-      <li>No te llegarán notificaciones de nuevos mensajes de este usaurio</li>
+      <li>No te llegarán notificaciones de nuevos mensajes de este usuario</li>
     </ul>
   </div>
   <mat-dialog-actions align="end">

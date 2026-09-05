@@ -3,7 +3,6 @@ import { MatBottomSheet } from '@angular/material/bottom-sheet';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { BehaviorSubject, Subject } from 'rxjs';
 
-import { environment } from 'src/environments/environment';
 import { ShareUrlComponent } from './components/share-url/share-url.component';
 
 @Injectable()
@@ -11,7 +10,6 @@ export class UIService {
   loadingStateChanged = new Subject<boolean>();
   defaultSnackbarDuration = 3000;
   errorSnackbarDuration = 5000;
-  private _isGoogleMapsLoaded = false;
   private _isAdsSenseLoaded = false;
 
   private _adsSenseLoadedSubject = new BehaviorSubject<boolean>(false);
@@ -65,14 +63,6 @@ export class UIService {
     this.bottomSheet.open(ShareUrlComponent);
   }
 
-  isGMapsLoaded() {
-    return this._isGoogleMapsLoaded;
-  }
-
-  setGMapStatus(status: boolean) {
-    this._isGoogleMapsLoaded = status;
-  }
-
   isAdsLoaded() {
     return this._adsSenseLoadedSubject.getValue();
   }
@@ -94,17 +84,6 @@ export class UIService {
       element.onload = () => resolve();
       element.onerror = () => reject();
       document.head.appendChild(element);
-    });
-  }
-
-  loadGoogleMaps() {
-    if (this._isGoogleMapsLoaded) {
-      return Promise.resolve();
-    }
-
-    const src = `https://maps.googleapis.com/maps/api/js?key=${environment.google.apiKey}&libraries=places&language=en&loading=async`;
-    return this.loadScript('google-maps-script', src).then(() => {
-      this._isGoogleMapsLoaded = true;
     });
   }
 
