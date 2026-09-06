@@ -143,8 +143,8 @@ $my-theme: mat.m2-define-light-theme((
   }
 
   .mat-mdc-raised-button.mat-accent {
-    // --mdc-protected-button-container-color: #45be9c;
-    --mdc-protected-button-label-text-color: #fff;
+    // --mat-button-protected-container-color: #45be9c;
+    --mat-button-protected-label-text-color: #fff;
   }
 }
 
