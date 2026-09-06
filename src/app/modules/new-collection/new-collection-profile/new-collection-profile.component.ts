@@ -127,7 +127,7 @@ export class NewCollectionProfileComponent implements OnInit, OnDestroy {
     private dialog: MatDialog,
     private formBuilder: FormBuilder
   ) {
-    this.canBack = this.router.getCurrentNavigation() == null ? false : true;
+    this.canBack = this.router.currentNavigation() == null ? false : true;
   }
 
   ngOnInit(): void {

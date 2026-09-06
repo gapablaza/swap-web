@@ -6,8 +6,9 @@ import {
   ViewChild,
   Injector,
   runInInjectionContext,
+  DOCUMENT
 } from '@angular/core';
-import { AsyncPipe, DOCUMENT } from '@angular/common';
+import { AsyncPipe } from '@angular/common';
 import {
   NavigationEnd,
   NavigationStart,
