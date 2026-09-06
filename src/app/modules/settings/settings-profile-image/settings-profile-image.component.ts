@@ -5,7 +5,6 @@ import {
   ImageCroppedEvent,
   ImageCropperComponent,
   ImageTransform,
-  ImageCropperModule,
 } from 'ngx-image-cropper';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -24,7 +23,7 @@ import { authActions } from '../../auth/store/auth.actions';
         MatDialogModule,
         MatIconModule,
         MatSliderModule,
-        ImageCropperModule,
+        ImageCropperComponent,
     ]
 })
 export class SettingsProfileImageComponent implements OnInit {

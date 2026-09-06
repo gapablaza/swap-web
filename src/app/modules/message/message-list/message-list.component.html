@@ -64,7 +64,7 @@
                             </div>
                         </div>
                         <div class="list-item-message">
-                            <span class="list-item-message-date">{{ elem.withUserTime | date:'dd/MM/YYYY' }}</span>
+                            <span class="list-item-message-date">{{ elem.withUserTime | date:'dd/MM/yyyy' }}</span>
                             @if (elem.unread && !elem.fromAuthUser) {
                             <span class="list-item-message-new">N</span>
                             }

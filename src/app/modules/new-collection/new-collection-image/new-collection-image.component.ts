@@ -8,7 +8,6 @@ import {
   ImageCroppedEvent,
   ImageCropperComponent,
   ImageTransform,
-  ImageCropperModule,
 } from 'ngx-image-cropper';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatIconModule } from '@angular/material/icon';
@@ -25,7 +24,7 @@ import { UIService } from 'src/app/shared';
         MatDialogModule,
         MatIconModule,
         MatSliderModule,
-        ImageCropperModule,
+        ImageCropperComponent,
     ]
 })
 export class NewCollectionImageComponent {

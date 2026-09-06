@@ -1,7 +1,7 @@
 import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { MatSliderChange, MatSliderModule } from '@angular/material/slider';
-import { ImageCroppedEvent, ImageCropperComponent, ImageTransform, ImageCropperModule } from 'ngx-image-cropper';
+import { ImageCroppedEvent, ImageCropperComponent, ImageTransform } from 'ngx-image-cropper';
 import { take } from 'rxjs';
 import { MediaService } from 'src/app/core';
 import { UIService } from 'src/app/shared';
@@ -22,9 +22,9 @@ import { NgIf } from '@angular/common';
         MatInputModule,
         FormsModule,
         MatButtonModule,
-        ImageCropperModule,
         MatIconModule,
         MatSliderModule,
+        ImageCropperComponent,
     ]
 })
 export class CollectionMediaUploadComponent implements OnInit {

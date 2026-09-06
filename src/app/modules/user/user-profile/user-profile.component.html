@@ -76,7 +76,7 @@
         </span>
         <span>
           <mat-icon>av_timer</mat-icon>Visto el
-          <strong>{{ (user$ | async)?.lastLogin | date:'dd/MM/YYYY' }}</strong>
+          <strong>{{ (user$ | async)?.lastLogin | date:'dd/MM/yyyy' }}</strong>
           (<span appDaysSinceLogin="{{ (user$ | async)?.daysSinceLogin }}" [preText]="''"></span>)
         </span>
         @if ((user$ | async)?.inBlacklist) {
@@ -247,7 +247,7 @@
       <p>Busca <strong>{{ (user$ | async)?.userSummary?.wishing | number:'':'es' }}</strong> ítems, cambia <strong>{{
           (user$ | async)?.userSummary?.trading |
           number:'':'es' }}</strong> ítems</p>
-      <p>Cuenta creada el {{ (user$ | async)?.registration | date:'dd/MM/YYYY' }}</p>
+      <p>Cuenta creada el {{ (user$ | async)?.registration | date:'dd/MM/yyyy' }}</p>
     </div>
   </div>
 </section>

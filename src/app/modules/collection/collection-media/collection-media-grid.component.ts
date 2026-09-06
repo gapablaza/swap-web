@@ -195,7 +195,7 @@ export class CollectionMediaGridComponent {
     );
 
     this.lightboxRef.setConfig({
-      thumb: false,
+      thumbs: false,
       loadingError: 'No se pudo cargar la imagen',
       loop: false,
     });

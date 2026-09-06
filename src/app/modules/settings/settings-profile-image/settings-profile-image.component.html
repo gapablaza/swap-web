@@ -17,12 +17,27 @@
                 }
 
                 <div class="upload-image-cropper">
-                    <image-cropper #cropper [allowMoveImage]="false" [aspectRatio]="1 / 1" [autoCrop]="false"
-                        [canvasRotation]="canvasRotation" [containWithinAspectRatio]="true" [cropperMinWidth]="50"
-                        format="png" output="base64" [hideResizeSquares]="false" [imageChangedEvent]="imageChangedEvent"
-                        [imageQuality]="100" [maintainAspectRatio]="true" [resizeToWidth]="200" [transform]="transform"
-                        (imageCropped)="imageCropped($event)" (imageLoaded)="imageLoaded()"
-                        (cropperReady)="cropperReady()" (loadImageFailed)="loadImageFailed()"></image-cropper>
+                    <image-cropper
+                      #cropper
+                      [allowMoveImage]="false"
+                      [aspectRatio]="1 / 1"
+                      [autoCrop]="false"
+                      [canvasRotation]="canvasRotation"
+                      [containWithinAspectRatio]="true"
+                      [cropperMinWidth]="50"
+                      format="png"
+                      output="base64"
+                      [hideResizeSquares]="false"
+                      [imageChangedEvent]="imageChangedEvent"
+                      [imageQuality]="100"
+                      [maintainAspectRatio]="true"
+                      [resizeToWidth]="200"
+                      [transform]="transform"
+                      (imageCropped)="imageCropped($event)"
+                      (imageLoaded)="imageLoaded()"
+                      (cropperReady)="cropperReady()"
+                      (loadImageFailed)="loadImageFailed()"
+                    ></image-cropper>
                 </div>
 
                 <!-- <img [src]="croppedImage" /> -->
