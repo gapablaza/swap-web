@@ -14,6 +14,7 @@ import { MatIconModule } from '@angular/material/icon';
 
 import { Item } from 'src/app/core';
 import { CollectionManageListControlsComponent } from './collection-manage-list-controls';
+import { LongPressDirective } from 'src/app/shared';
 
 export interface GroupedItems {
   section: string;
@@ -28,6 +29,7 @@ export interface GroupedItems {
         MatBadgeModule,
         MatButtonModule,
         MatIconModule,
+        LongPressDirective,
         CollectionManageListControlsComponent,
     ]
 })
@@ -93,8 +95,8 @@ export class CollectionManageListButtonsComponent {
     this.groupedItems.update((groups) => [...groups]);
   }
 
-  private longPressTimeout: any;
-  private isLongPress = false;
+  // private longPressTimeout: any;
+  // private isLongPress = false;
 
   onToggleGroups() {
     if (this.hasSections()) {
@@ -134,10 +136,10 @@ export class CollectionManageListButtonsComponent {
   }
 
   onAdd(item: Item) {
-    if (this.isLongPress) {
-      this.isLongPress = false;
-      return;
-    }
+    // if (this.isLongPress) {
+    //   this.isLongPress = false;
+    //   return;
+    // }
 
     if (this.isSaving()) return;
 
@@ -172,41 +174,46 @@ export class CollectionManageListButtonsComponent {
     this.refreshItems();
   }
 
-  onHandleRemove(event: MouseEvent | TouchEvent, item: Item) {
-    if (event instanceof MouseEvent && event.button === 2) {
-      event.preventDefault();
-      this.onRemove(item);
-    }
-  }
-
-  onPressStart(event: MouseEvent | TouchEvent, item: Item) {
-    // Ignoramos si no es el botón izquierdo del mouse
-    if (event instanceof MouseEvent && event.button !== 0) {
-      return;
-    }
-
+  onRightClick(event: MouseEvent, item: Item) {
     event.preventDefault();
-    this.isLongPress = false;
-
-    this.longPressTimeout = setTimeout(() => {
-      this.isLongPress = true;
-      this.onRemove(item);
-    }, 500); // Ajusta el tiempo de la pulsación larga según sea necesario
+    this.onRemove(item);
   }
 
-  onPressEnd(event: MouseEvent | TouchEvent, item: Item) {
-    event.preventDefault();
-    clearTimeout(this.longPressTimeout);
+  // onHandleRemove(event: MouseEvent | TouchEvent, item: Item) {
+  //   if (event instanceof MouseEvent && event.button === 2) {
+  //     event.preventDefault();
+  //     this.onRemove(item);
+  //   }
+  // }
 
-    if (!this.isLongPress) {
-      // Ignoramos si no es el botón izquierdo del mouse
-      if (event instanceof MouseEvent && event.button !== 0) {
-        return;
-      }
+  // onPressStart(event: MouseEvent | TouchEvent, item: Item) {
+  //   // Ignoramos si no es el botón izquierdo del mouse
+  //   if (event instanceof MouseEvent && event.button !== 0) {
+  //     return;
+  //   }
 
-      this.onAdd(item);
-    }
-  }
+  //   event.preventDefault();
+  //   this.isLongPress = false;
+
+  //   this.longPressTimeout = setTimeout(() => {
+  //     this.isLongPress = true;
+  //     this.onRemove(item);
+  //   }, 500); // Ajusta el tiempo de la pulsación larga según sea necesario
+  // }
+
+  // onPressEnd(event: MouseEvent | TouchEvent, item: Item) {
+  //   event.preventDefault();
+  //   clearTimeout(this.longPressTimeout);
+
+  //   if (!this.isLongPress) {
+  //     // Ignoramos si no es el botón izquierdo del mouse
+  //     if (event instanceof MouseEvent && event.button !== 0) {
+  //       return;
+  //     }
+
+  //     this.onAdd(item);
+  //   }
+  // }
 
   itemsToText(items: Item[]): string {
     const listAttribute = this.listType();

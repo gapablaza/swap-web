@@ -1,4 +1,4 @@
-import { DatePipe, NgClass, NgSwitch, NgSwitchCase } from '@angular/common';
+import { DatePipe, NgClass } from '@angular/common';
 import { ChangeDetectorRef, Component, OnDestroy, OnInit, Injector, runInInjectionContext } from '@angular/core';
 import {
   Database,

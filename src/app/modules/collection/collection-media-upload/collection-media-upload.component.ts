@@ -10,22 +10,21 @@ import { MatButtonModule } from '@angular/material/button';
 import { FormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { NgIf } from '@angular/common';
+
 
 @Component({
     selector: 'app-collection-media-upload',
     templateUrl: './collection-media-upload.component.html',
     imports: [
-        MatDialogModule,
-        NgIf,
-        MatFormFieldModule,
-        MatInputModule,
-        FormsModule,
-        MatButtonModule,
-        MatIconModule,
-        MatSliderModule,
-        ImageCropperComponent,
-    ]
+    MatDialogModule,
+    MatFormFieldModule,
+    MatInputModule,
+    FormsModule,
+    MatButtonModule,
+    MatIconModule,
+    MatSliderModule,
+    ImageCropperComponent
+]
 })
 export class CollectionMediaUploadComponent implements OnInit {
   @ViewChild(ImageCropperComponent) cropper!: ImageCropperComponent;

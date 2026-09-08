@@ -1,6 +1,6 @@
 import {
   ApplicationConfig,
-  Injectable,
+  // Injectable,
   importProvidersFrom,
   isDevMode,
 } from '@angular/core';
@@ -9,13 +9,13 @@ import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideRouter } from '@angular/router';
 
-import {
-  HAMMER_GESTURE_CONFIG,
-  HammerGestureConfig,
-  HammerModule,
-  // provideClientHydration,
-  // withNoHttpTransferCache,
-} from '@angular/platform-browser';
+// import {
+//   HAMMER_GESTURE_CONFIG,
+//   HammerGestureConfig,
+//   HammerModule,
+//   // provideClientHydration,
+//   // withNoHttpTransferCache,
+// } from '@angular/platform-browser';
 
 import { getApp, initializeApp, provideFirebaseApp } from '@angular/fire/app';
 import { provideDatabase, getDatabase } from '@angular/fire/database';
@@ -44,17 +44,13 @@ import { offlineFeature } from './modules/offline/store/offline.state';
 import { AuthEffects } from './modules/auth/store/auth.effects';
 import { OfflineEffects } from './modules/offline/store/offline.effects';
 
-@Injectable()
-export class MyHammerConfig extends HammerGestureConfig {
-  override overrides = <any>{
-    // I will only use the swap gesture so
-    // I will deactivate the others to avoid overlaps
-    // pinch: { enable: false },
-    // rotate: { enable: false }
-    tap: { time: 500 },
-    press: { time: 501 },
-  };
-}
+// @Injectable()
+// export class MyHammerConfig extends HammerGestureConfig {
+//   override overrides = <any>{
+//     tap: { time: 500 },
+//     press: { time: 501 },
+//   };
+// }
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -97,7 +93,7 @@ export const appConfig: ApplicationConfig = {
     provideDatabase(() => getDatabase()),
     importProvidersFrom(
       CoreModule,
-      HammerModule,
+      // HammerModule,
       SocialModule,
 
       ServiceWorkerModule.register('ngsw-worker.js', {
@@ -107,7 +103,7 @@ export const appConfig: ApplicationConfig = {
         registrationStrategy: 'registerWhenStable:30000',
       })
     ),
-    { provide: HAMMER_GESTURE_CONFIG, useClass: MyHammerConfig },
+    // { provide: HAMMER_GESTURE_CONFIG, useClass: MyHammerConfig },
     {
       // https://stackoverflow.com/a/75107066
       provide: MAT_FORM_FIELD_DEFAULT_OPTIONS,

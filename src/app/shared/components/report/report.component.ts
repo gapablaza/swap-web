@@ -1,4 +1,4 @@
-import { NgFor, NgIf } from '@angular/common';
+
 import { ChangeDetectorRef, Component, Inject, OnInit } from '@angular/core';
 import {
   FormBuilder,
@@ -26,18 +26,16 @@ import { UIService } from '../../ui.service';
     selector: 'app-report',
     templateUrl: './report.component.html',
     imports: [
-        MatDialogModule,
-        NgIf,
-        MatProgressSpinnerModule,
-        NgFor,
-        MatButtonModule,
-        MatIconModule,
-        MatFormFieldModule,
-        MatSelectModule,
-        MatInputModule,
-        FormsModule,
-        ReactiveFormsModule,
-    ]
+    MatDialogModule,
+    MatProgressSpinnerModule,
+    MatButtonModule,
+    MatIconModule,
+    MatFormFieldModule,
+    MatSelectModule,
+    MatInputModule,
+    FormsModule,
+    ReactiveFormsModule
+]
 })
 export class ReportComponent implements OnInit {
   title = 'Reportar';

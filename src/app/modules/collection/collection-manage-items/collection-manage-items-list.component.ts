@@ -16,6 +16,7 @@ import { MatInputModule } from '@angular/material/input';
 import { RouterLink } from '@angular/router';
 
 import { DEFAULT_ITEM_IMG, Item } from 'src/app/core';
+import { LongPressDirective } from 'src/app/shared';
 
 @Component({
     selector: 'app-collection-manage-items-list',
@@ -29,6 +30,7 @@ import { DEFAULT_ITEM_IMG, Item } from 'src/app/core';
         MatFormFieldModule,
         MatIconModule,
         MatInputModule,
+        LongPressDirective,
     ]
 })
 export class CollectionManageItemsListComponent {
