@@ -15,7 +15,10 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 
 import { Collection, SEOService } from 'src/app/core';
 import { UserSummaryComponent } from '../user-summary/user-summary.component';
-import { UserCollectionDetailsComponent } from '../user-collection-details/user-collection-details.component';
+import {
+  UserCollectionDetailsComponent,
+  UserCollectionDetailsResult,
+} from '../user-collection-details/user-collection-details.component';
 import { UserCollectionsListComponent } from './user-collections-list.component';
 import { userFeature } from '../store/user.state';
 import { authFeature } from '../../auth/store/auth.state';
@@ -117,8 +120,14 @@ export class UserCollectionsComponent implements OnInit {
     this.activeDialogRef
       .afterClosed()
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => {
+      .subscribe((result: UserCollectionDetailsResult | undefined) => {
         this.activeDialogRef = null;
+
+        if (result?.navigateTo) {
+          this.router.navigate(result.navigateTo);
+          return;
+        }
+
         // Limpia el parámetro del modal al cerrarse manteniendo los filtros
         this.router.navigate([], {
           relativeTo: this.route,

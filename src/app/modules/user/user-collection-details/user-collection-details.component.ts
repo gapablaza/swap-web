@@ -5,7 +5,6 @@ import {
   Inject,
   OnInit,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { DatePipe, AsyncPipe } from '@angular/common';
@@ -24,6 +23,10 @@ import { userFeature } from '../store/user.state';
 import { userActions } from '../store/user.actions';
 import { offlineActions } from '../../offline/store/offline.actions';
 
+export interface UserCollectionDetailsResult {
+  navigateTo?: any[];
+}
+
 @Component({
     selector: 'app-user-collection-details',
     templateUrl: './user-collection-details.component.html',
@@ -31,13 +34,11 @@ import { offlineActions } from '../../offline/store/offline.actions';
     imports: [
         AsyncPipe,
         DatePipe,
-        RouterLink,
         MatButtonModule,
         MatDialogModule,
         MatProgressSpinnerModule,
         SanitizeHtmlPipe,
-        SlugifyPipe,
-    ]
+      ]
 })
 export class UserCollectionDetailsComponent implements OnInit {
   user$ = this.store.select(userFeature.selectUser);
@@ -88,5 +89,15 @@ export class UserCollectionDetailsComponent implements OnInit {
 
   onClose() {
     this.dialogRef.close();
+  }
+
+  onOpenCollection() {
+    const collectionSlug = new SlugifyPipe().transform(
+      `${this.collection.name} ${this.collection.publisher.data.name}`
+    );
+
+    this.dialogRef.close({
+      navigateTo: ['/c', collectionSlug, this.collection.id],
+    } satisfies UserCollectionDetailsResult);
   }
 }
