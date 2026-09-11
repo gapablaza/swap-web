@@ -2,12 +2,13 @@ import {
   ApplicationConfig,
   // Injectable,
   importProvidersFrom,
+  inject,
   isDevMode,
 } from '@angular/core';
 import { ServiceWorkerModule } from '@angular/service-worker';
-import { provideAnimations } from '@angular/platform-browser/animations';
+// import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router, withViewTransitions } from '@angular/router';
 
 // import {
 //   HAMMER_GESTURE_CONFIG,
@@ -62,8 +63,24 @@ export const appConfig: ApplicationConfig = {
       ])
     ),
     // provideClientHydration(withNoHttpTransferCache()),
-    provideRouter(APP_ROUTES),
-    provideAnimations(),
+    provideRouter(
+      APP_ROUTES,
+      withViewTransitions({
+        // Opcional: omite transiciones si el usuario prefiere reducir movimiento
+        skipInitialTransition: true,
+        onViewTransitionCreated: ({ transition, from, to }) => {
+          // Extrae los segmentos de ruta ignorando queryParams y fragment
+          const fromSegments = getPathSegments(from);
+          const toSegments = getPathSegments(to);
+
+          // Si el camino de la URL es idéntico (solo cambiaron queryParams por el modal), omitir animación
+          if (fromSegments === toSegments) {
+            transition.skipTransition();
+          }
+        },
+      }),
+    ),
+    // provideAnimations(),
 
     provideStore(),
     provideState(authFeature),
@@ -113,3 +130,21 @@ export const appConfig: ApplicationConfig = {
     },
   ],
 };
+
+/**
+ * Función auxiliar para obtener la ruta completa como string plano sin queryParams
+ */
+function getPathSegments(snapshot: any): string {
+  let segments: string[] = [];
+  let current = snapshot.root;
+
+  while (current) {
+    if (current.url && current.url.length > 0) {
+      segments.push(...current.url.map((segment: any) => segment.path));
+    }
+    // Navegamos al primer hijo primario
+    current = current.children.find((child: any) => child.outlet === 'primary') || current.children[0];
+  }
+
+  return '/' + segments.join('/');
+}

@@ -306,3 +306,46 @@ mat-icon.mat-icon.only-icon-button {
 }
 
 .bga-hor {}
+
+
+/* ==========================================================================
+   Transición global de páginas (Estilo angular.dev)
+   ========================================================================== */
+
+/* 1. Asigna un nombre de transición exclusivo al contenedor del contenido */
+mat-sidenav-content {
+  view-transition-name: main-content;
+}
+
+/* 2. Aplica la animación al nombre 'main-content' en lugar de 'root' */
+::view-transition-old(main-content) {
+  animation: 90ms cubic-bezier(0.4, 0, 1, 1) both fadeOut;
+}
+
+::view-transition-new(main-content) {
+  animation: 220ms cubic-bezier(0, 0, 0.2, 1) 90ms both fadeIn;
+            //  220ms cubic-bezier(0, 0, 0.2, 1) 90ms both slideUp;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(10px); }
+  to { transform: translateY(0); }
+}
+
+/* Accesibilidad: respeta la preferencia del sistema operativo */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(main-content),
+  ::view-transition-new(main-content) {
+    animation: none !important;
+  }
+}
+

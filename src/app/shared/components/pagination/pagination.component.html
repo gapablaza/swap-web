@@ -4,14 +4,17 @@
         <li class="pagination-prev">
             <button aria-label="Página anterior"
                 (click)="(pageSelected() > 1) && onPageChange('' + (pageSelected() - 1))"
-                [disabled]="pageSelected() == 1" class="btn" mat-raised-button tabindex="-1">
+                [disabled]="pageSelected() == 1"
+                class="btn" mat-raised-button tabindex="-1">
                 <mat-icon class="only-icon-button">navigate_before</mat-icon>
             </button>
         </li>
         <li>
-            <select aria-label="Seleccionar página" name="page-selected" (change)="onPageChange(selectPage.value)"
-                #selectPage>
-                @for (item of pageNumbers(); track itemId($index, item)) {
+            <select aria-label="Seleccionar página"
+            name="page-selected"
+            (change)="onPageChange(selectPage.value)"
+            #selectPage>
+                @for (item of pageNumbers(); track item) {
                 <option [value]="item" [selected]="(item) == pageSelected()">
                     Página {{ item }} de {{ lastPage() }}
                 </option>
@@ -21,7 +24,8 @@
         <li class="pagination-next">
             <button aria-label="Página siguiente"
                 (click)="(pageSelected() != lastPage()) && onPageChange('' + (pageSelected() + 1))"
-                [disabled]="pageSelected() == lastPage()" class="btn" mat-raised-button>
+                [disabled]="pageSelected() == lastPage()"
+                class="btn" mat-raised-button>
                 <mat-icon class="only-icon-button">navigate_next</mat-icon>
             </button>
         </li>

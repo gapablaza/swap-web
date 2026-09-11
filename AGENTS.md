@@ -4,7 +4,7 @@
 
 IntercambiaLaminas is a web application for managing sticker/album collections and finding exchanges between users.
 
-- Frontend: Angular (currently 19.x; must remain upgradeable to newer Angular versions).
+- Frontend: Angular (currently 20.x; must remain upgradeable to newer Angular versions).
 - State management: NgRx.
 - Backend: Laravel Lumen REST API.
 - Database: MySQL.
