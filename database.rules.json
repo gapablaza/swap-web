@@ -1,20 +1,20 @@
 {
   "rules": {
     "commentsCollection": {
-      ".read": true,
+      ".read": "auth != null",
       ".write": "auth != null"
     },
 
     "feedsHome": {
       ".indexOn": ["timestamp"],
-      ".read": true,
+      ".read": "auth != null",
       ".write": "auth != null"
     },
 
     "onlineUsers": {
       ".indexOn": ["lastUpdated", "status"],
-      ".read": true,
-      ".write": true
+      ".read": "auth != null",
+      ".write": "auth != null"
     },
 
     "unreadUserMessages": {

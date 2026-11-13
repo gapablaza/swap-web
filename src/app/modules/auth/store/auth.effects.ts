@@ -13,7 +13,6 @@ import {
   switchMap,
   take,
   takeUntil,
-  timer,
   tap,
   withLatestFrom,
 } from 'rxjs';
@@ -623,8 +622,8 @@ export class AuthEffects {
         tap(([action, isFirebaseAuth, authUser]) => {
           if (isFirebaseAuth) {
             this.authSrv.logoutFromFirebase(authUser);
+            this.authSrv.setAuthOnlineStatus(authUser.id, false);
           }
-          this.authSrv.setAuthOnlineStatus(authUser.id, false);
           this.jwtSrv.destroyToken();
           this.localUserSrv.forgetUser(); // elimina el perfil del usuario del local storage
           this.socialSrv.signOut().catch(() => {});
@@ -642,18 +641,15 @@ export class AuthEffects {
       this.actions$.pipe(
         ofType(
           authActions.setOnlineStatus,
-          authActions.authSuccess,
-          authActions.authFailure
+          authActions.loginFirebaseSuccess
         ),
         withLatestFrom(
-          this.store.select(authFeature.selectIsAuth),
+          this.store.select(authFeature.selectIsFirebaseAuth),
           this.store.select(authFeature.selectUser)
         ),
-        map(([, isAuth, user]) => {
-          if (isAuth) {
+        map(([, isFirebaseAuth, user]) => {
+          if (isFirebaseAuth) {
             this.authSrv.setAuthOnlineStatus(user.id, true);
-          } else {
-            this.authSrv.setAnonymousOnlineStatus(true);
           }
         })
       ),
@@ -666,35 +662,16 @@ export class AuthEffects {
       this.actions$.pipe(
         ofType(authActions.setOfflineStatus),
         withLatestFrom(
-          this.store.select(authFeature.selectIsAuth),
+          this.store.select(authFeature.selectIsFirebaseAuth),
           this.store.select(authFeature.selectUser)
         ),
-        map(([, isAuth, user]) => {
-          if (isAuth) {
+        map(([, isFirebaseAuth, user]) => {
+          if (isFirebaseAuth) {
             this.authSrv.setAuthOnlineStatus(user.id, false);
-          } else {
-            this.authSrv.setAnonymousOnlineStatus(false);
           }
         })
       ),
     { dispatch: false }
-  );
-
-  // online users count
-  onlineUsersCount$ = createEffect(() =>
-    this.actions$.pipe(
-      ofType(authActions.getOnlineUsersCount),
-      exhaustMap(() =>
-        timer(0, 15000).pipe(
-          exhaustMap(() =>
-            this.authSrv.onlineUsersCount().pipe(
-              map((count) => authActions.setOnlineUsersCount({ count })),
-              catchError(() => EMPTY)
-            )
-          )
-        )
-      )
-    )
   );
 
   showSuccess$ = createEffect(

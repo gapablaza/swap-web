@@ -7,7 +7,7 @@ import {
   isSupported,
   Messaging,
 } from '@angular/fire/messaging';
-import { Database, get, list, ref, serverTimestamp, set, update } from '@angular/fire/database';
+import { Database, list, ref, serverTimestamp, set, update } from '@angular/fire/database';
 import { Observable, concatMap, filter, from, map, take } from 'rxjs';
 
 import { User } from '../models';
@@ -397,18 +397,6 @@ export class AuthenticationService {
     });
   }
 
-  setAnonymousOnlineStatus(status: boolean) {
-    const anonymousUserId = this.getAnonymousId();
-
-    if (anonymousUserId) {
-      runInInjectionContext(this.injector, () => {
-        const statusRef = ref(this.firebaseDB, `onlineUsers/${anonymousUserId}`);
-        set(statusRef, status ? serverTimestamp() : null)
-          .catch((error) => console.log(error));
-      });
-    }
-  }
-
   getAnonymousId(): String {
     if (!localStorage.getItem('anonymousId')) {
       const now = new Date().getTime();
@@ -419,11 +407,4 @@ export class AuthenticationService {
     return localStorage.getItem('anonymousId') || '';
   }
 
-  onlineUsersCount(): Observable<number> {
-    return from(
-      runInInjectionContext(this.injector, () =>
-        get(ref(this.firebaseDB, 'onlineUsers'))
-      )
-    ).pipe(map((snapshot) => snapshot.size));
-  }
 }

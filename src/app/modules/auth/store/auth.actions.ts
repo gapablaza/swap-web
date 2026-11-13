@@ -135,8 +135,6 @@ export const authActions = createActionGroup({
     // online Users
     'Set Online Status': emptyProps(),
     'Set Offline Status': emptyProps(),
-    'Get Online Users Count': emptyProps(),
-    'Set Online Users Count': props<{ count: number }>(),
 
     // connection status
     'Go Online': emptyProps(),

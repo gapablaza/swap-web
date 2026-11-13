@@ -29,10 +29,12 @@
   </p>
   <app-list-collections [collections]="(vm$ | async)?.published || []"></app-list-collections>
 
-  @defer (on viewport) {
-  <app-home-feeds />
-  } @placeholder {
-  <h2>Actividad reciente</h2>
+  @if (isFirebaseAuth$ | async) {
+    @defer (on viewport) {
+    <app-home-feeds />
+    } @placeholder {
+    <h2>Actividad reciente</h2>
+    }
   }
 
   <!-- <h2>Mejor evaluados</h2>

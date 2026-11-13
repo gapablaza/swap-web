@@ -9,12 +9,11 @@ interface State {
   user: User;
   token: string | null;
   isAuth: boolean;
-  
+
   isFirebaseInit: boolean;
   isFirebaseAuth: boolean;
   unreads: number;
-  onlineUsers: number;
-  
+
   isProcessing: boolean;
   error: string | null;
 }
@@ -25,12 +24,11 @@ const initialState: State = {
   user: {} as User,
   token: null,
   isAuth: false,
-  
+
   isFirebaseInit: false,
   isFirebaseAuth: false,
   unreads: 0,
-  onlineUsers: 0,
-  
+
   isProcessing: false,
   error: null,
 };
@@ -284,12 +282,6 @@ export const authFeature = createFeature({
       unreads: 0,
 
       isProcessing: false,
-    })),
-
-    // online Users
-    on(authActions.setOnlineUsersCount, (state, { count }) => ({
-      ...state,
-      onlineUsers: count,
     })),
   ),
 });
